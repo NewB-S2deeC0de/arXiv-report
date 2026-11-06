@@ -1,0 +1,24 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: d60c3dd1-3f1a-453c-8b3c-fd2c7ca04b5c
+  # title: arXiv Data Science Project
+  # description: Milestone 1 and Milestone 2 project reports
+  # keywords: []
+  # authors: []
+  github: https://github.com/NewB-S2deeC0de/arXiv-report
+  # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
+  toc: 
+    - file: index.md 
+    - title: Milestone 1 — Data Crawling
+      children:
+        - file: m1/overview.md
+    - title: Milestone 2 — Parsing
+      children:
+        - file: m2/overview.md
+site:
+  template: book-theme
+  title: arXiv Project Report
+  # options:
+  #   favicon: favicon.ico
+  #   logo: site_logo.png
