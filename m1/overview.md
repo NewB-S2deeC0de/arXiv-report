@@ -1,45 +1,15 @@
 # Milestone 1 — Thu thập dữ liệu
 
-## 1. Mục tiêu
+M1 xây dựng corpus arXiv gồm metadata paper, metadata theo version, mã nguồn TeX/Bib và references từ Semantic Scholar, làm đầu vào cho phân tích tài liệu. Báo cáo này sử dụng bốn snapshot đã freeze, tổng 20.000 ID được giao và 32.936 version được lập lịch. Không chạy lại crawler khi biên dịch báo cáo.
 
-Milestone 1 tập trung xây dựng hệ thống thu thập dữ liệu các công trình nghiên cứu khoa học từ arXiv, đồng thời bổ sung thông tin tài liệu tham khảo từ Semantic Scholar.
+Metadata của 20.000 paper đã xuất được. Trong 32.936 version, có 30.594 source chứa TeX, 2.223 source hợp lệ không có TeX và 119 source không tìm thấy. Có 32.909 reference snapshot thành công, 27 không tìm thấy. Bảng động trong [kết quả](results.md) phân biệt các mẫu số và trạng thái này.
 
-Dữ liệu thu thập được là đầu vào phục vụ quá trình phân tích và chuẩn hóa tài liệu ở Milestone 2.
+Đây là triển khai báo cáo M1 với giới hạn bằng chứng công khai, chưa phải chứng nhận đáp ứng toàn bộ rubric. [Hiệu năng](performance.md) trình bày phép đo lịch sử có thiếu coverage; [hạn chế](limitations.md) đối chiếu từng yêu cầu.
 
-## 2. Phương pháp thực hiện
+- [Phương pháp và kiến trúc](methodology.md): luồng xử lý, tính bền vững và recovery.
+- [Kết quả](results.md): coverage, so sánh range, kích thước và references.
+- [Hiệu năng](performance.md): thời gian, process RSS, disk và mức đầy đủ của bằng chứng.
+- [Hạn chế và đối chiếu rubric](limitations.md).
+- [Tái tạo báo cáo](reproducibility.md): checksum, dependency pin và build có execution.
 
-Hệ thống thu thập dữ liệu được xây dựng với các thành phần chính:
-
-- **Thu thập metadata:** Lấy thông tin về các bài báo khoa học, bao gồm tiêu đề, tác giả, thời gian công bố và thông tin phiên bản.
-- **Thu thập mã nguồn:** Tải mã nguồn tài liệu từ arXiv, phục vụ việc phân tích cấu trúc LaTeX ở milestone tiếp theo.
-- **Thu thập tài liệu tham khảo:** Sử dụng Semantic Scholar API để bổ sung thông tin về các công trình được trích dẫn.
-- **Quản lý phiên bản:** Theo dõi và lưu trữ dữ liệu tương ứng với các phiên bản của từng công trình.
-- **Checkpoint và Resume:** Ghi nhận tiến độ và hỗ trợ tiếp tục thu thập dữ liệu sau khi quá trình chạy bị gián đoạn.
-- **Kiểm tra tính toàn vẹn:** Sử dụng checksum và thông tin trạng thái để kiểm tra kết quả thu thập.
-- **Xuất dữ liệu:** Tổ chức dữ liệu đầu ra thành các bảng có cấu trúc, phục vụ thống kê và xử lý tiếp theo.
-
-Chi tiết về kiến trúc hệ thống, quy trình triển khai và các quyết định kỹ thuật sẽ được bổ sung trong báo cáo hoàn chỉnh.
-
-## 3. Kết quả thu thập dữ liệu
-
-Phần này sẽ trình bày các kết quả thực tế, bao gồm:
-
-- Số lượng công trình và phiên bản được thu thập.
-- Tỷ lệ thu thập thành công và các trạng thái lỗi.
-- Thống kê kích thước dữ liệu nguồn.
-- Số lượng tài liệu tham khảo.
-- Thời gian thực thi và mức sử dụng tài nguyên hệ thống.
-
-Các kết quả sẽ được thể hiện bằng bảng và biểu đồ được sinh từ dữ liệu thống kê.
-
-**Trạng thái:** Đang chuẩn bị và tổng hợp dữ liệu từ các thành viên.
-
-## 4. Hạn chế và hướng cải thiện
-
-Báo cáo sẽ phân tích những vấn đề phát sinh trong quá trình thu thập dữ liệu, bao gồm giới hạn API, lỗi kết nối, nguồn tài liệu không có LaTeX, dữ liệu thiếu và giới hạn trong quá trình đo hiệu năng.
-
-Các hạn chế sẽ được đánh giá dựa trên kết quả thực nghiệm, không suy đoán những số liệu chưa được ghi nhận.
-
-## 5. Khả năng tái tạo kết quả
-
-Phần này sẽ cung cấp các hướng dẫn cần thiết để cài đặt môi trường, cấu hình hệ thống, chạy chương trình và tạo lại các thống kê báo cáo từ dữ liệu đã thu thập.
+Nguồn yêu cầu: [đề bài chính thức](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/crawling/). Các bảng thống kê và hình được tạo bởi Python khi compile từ đúng 12 file handoff; không dùng raw corpus hoặc dữ liệu M2/M3.

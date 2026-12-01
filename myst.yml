@@ -13,11 +13,16 @@ project:
     - title: Milestone 1 — Data Crawling
       children:
         - file: m1/overview.md
+        - file: m1/methodology.md
+        - file: m1/results.md
+        - file: m1/performance.md
+        - file: m1/limitations.md
+        - file: m1/reproducibility.md
     - title: Milestone 2 — Parsing
       children:
         - file: m2/overview.md
 site:
-  template: book-theme
+  template: https://github.com/myst-templates/book-theme/archive/4c368fe4d6f73889e273b4e85a12dd7136fb50e4.zip
   title: arXiv Project Report
   # options:
   #   favicon: favicon.ico
