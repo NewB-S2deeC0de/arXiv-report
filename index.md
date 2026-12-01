@@ -25,6 +25,4 @@ Các bảng thống kê và biểu đồ sẽ được tạo từ dữ liệu th
 
 ## Trạng thái báo cáo
 
-**Báo cáo đang trong quá trình hoàn thiện.**
-
-Nội dung chi tiết, kết quả thống kê và biểu đồ sẽ được cập nhật theo tiến độ thực hiện dự án.
+[M1](m1/overview.md) đã có báo cáo từ snapshot thống kê được khóa checksum, bảng/biểu đồ thực thi khi build và giới hạn bằng chứng công khai. [M2](m2/overview.md) giữ nội dung hiện có, đang tiếp tục hoàn thiện theo tiến độ riêng.

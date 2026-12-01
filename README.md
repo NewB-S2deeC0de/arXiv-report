@@ -1,0 +1,44 @@
+# arXiv Project Report
+
+Báo cáo Jupyter Book 2/MyST của dự án. M1 dùng đúng 12 aggregate files freeze trong `data/m1/`; không cần Drive, crawler, API key hoặc raw corpus. M2 giữ nguyên nội dung hiện có.
+
+Môi trường đã kiểm thử: Python **3.14.7**, Node **22.16.0**, npm **10.8.2**, Jupyter Book CLI **2.2.0**. Các dependency Python trực tiếp/gián tiếp khóa trong `requirements-report.txt`; CLI khóa trong `package-lock.json`. Không cài dependency crawler.
+
+Từ checkout sạch:
+
+```bash
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-report.txt
+npm ci
+python scripts/validate_m1_inputs.py
+python -m pytest -q
+python scripts/build_report.py
+```
+
+`build_report.py` xóa `_build`, validate trước build, chạy `jupyter-book build --html --execute --execute-parallel 1 --strict` với `MPLBACKEND=Agg`, `BASE_URL=/arXiv-report`, rồi kiểm tra HTML/asset và dấu hiệu execution. HTML ở `_build/html/`. Không commit output/cache hoặc ảnh sinh sẵn.
+
+Preview đúng base path sau build:
+
+```bash
+python scripts/serve_report.py
+```
+
+Mở `http://localhost:8000/arXiv-report/`. Development có execution:
+
+```bash
+npx --no-install jupyter-book start --execute
+```
+
+CI chạy validation/tests/build trên PR, không deploy PR. Chỉ push `main` qua các gate mới được deploy Pages; workflow giữ `BASE_URL` theo tên repository. URL dự kiến: https://newb-s2deec0de.github.io/arXiv-report/ — chỉ xác nhận deployment sau khi Actions thành công.
+
+Nguồn crawler, setup và cách chạy: [README đúng revision](https://github.com/NewB-S2deeC0de/arXiv/blob/768f065a270df66f0272be53da6ec561fa55cab3/README.md). Không chạy crawler để build book. [Báo cáo triển khai](M1_IMPLEMENTATION_REPORT.md) ghi kết quả kiểm thử và giới hạn nghiệm thu.
+
+Kiểm tra bổ sung (negative build dùng bản sao tạm, không sửa input gốc):
+
+```bash
+python scripts/check_negative_build.py
+python scripts/browser_smoke.py
+```
+
+Browser smoke cần Chromium/Chrome và ChromeDriver tương thích trong PATH, hoặc `CHROME_PATH`/`CHROMEDRIVER_PATH`. CI cài cặp stable bằng setup-chrome, phiên bản browser không tham gia tính toán số liệu. Book-theme giữ nguyên họ theme và khóa commit `4c368fe4d6f73889e273b4e85a12dd7136fb50e4` trong `myst.yml`.
