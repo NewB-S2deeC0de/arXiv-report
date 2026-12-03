@@ -26,9 +26,11 @@ jobs:
       - run: npm ci
       - run: python -m pip install -r requirements-report.txt
       - run: python scripts/validate_m1_inputs.py
+      - run: python scripts/validate_m2_inputs.py
       - run: python -m pytest -q
       - run: python scripts/build_report.py
       - run: python scripts/check_negative_build.py
+      - run: python scripts/check_negative_m2_build.py
       - uses: browser-actions/setup-chrome@v2
         id: chrome
         with:

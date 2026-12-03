@@ -1,6 +1,6 @@
 # arXiv Project Report
 
-Báo cáo Jupyter Book 2/MyST của dự án. M1 dùng đúng 12 aggregate files freeze trong `data/m1/`; không cần Drive, crawler, API key hoặc raw corpus. M2 giữ nguyên nội dung hiện có.
+Báo cáo Jupyter Book 2/MyST của dự án. M1 dùng đúng 12 aggregate files freeze trong `data/m1/`; không cần Drive, crawler, API key hoặc raw corpus. M2 dùng 12 file trong `data/m2/`, sinh M2-C1–C10 khi compile và công khai các gap audit/QC/benchmark.
 
 Môi trường đã kiểm thử: Python **3.14.7**, Node **22.16.0**, npm **10.8.2**, Jupyter Book CLI **2.2.0**. Các dependency Python trực tiếp/gián tiếp khóa trong `requirements-report.txt`; CLI khóa trong `package-lock.json`. Không cài dependency crawler.
 
@@ -12,6 +12,7 @@ source .venv/bin/activate
 python -m pip install -r requirements-report.txt
 npm ci
 python scripts/validate_m1_inputs.py
+python scripts/validate_m2_inputs.py
 python -m pytest -q
 python scripts/build_report.py
 ```
@@ -38,7 +39,10 @@ Kiểm tra bổ sung (negative build dùng bản sao tạm, không sửa input g
 
 ```bash
 python scripts/check_negative_build.py
+python scripts/check_negative_m2_build.py
 python scripts/browser_smoke.py
 ```
 
 Browser smoke cần Chromium/Chrome và ChromeDriver tương thích trong PATH, hoặc `CHROME_PATH`/`CHROMEDRIVER_PATH`. CI cài cặp stable bằng setup-chrome, phiên bản browser không tham gia tính toán số liệu. Book-theme giữ nguyên họ theme và khóa commit `4c368fe4d6f73889e273b4e85a12dd7136fb50e4` trong `myst.yml`.
+
+M2: [hướng dẫn tái tạo](m2/m2-reproducibility.md), [giới hạn](m2/m2-limitations.md) và [báo cáo triển khai](M2_IMPLEMENTATION_REPORT.md). Validator M2 kiểm histogram có trọng số trực tiếp, không expand thành samples. M1 pages/data/validator/rendering và dependency pins giữ nguyên.

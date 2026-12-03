@@ -1,49 +1,16 @@
-# Milestone 2 — Phân tích và chuẩn hóa dữ liệu
+# Milestone 2 — Phân tích và chuẩn hóa
 
-## 1. Mục tiêu
+M2 chuyển nguồn TeX nhiều file thành cây phân cấp theo version, chuẩn hóa nội dung và hợp nhất bibliography. Báo cáo sử dụng đúng 12 file thống kê đã freeze: 20.000 assigned/processed paper, 32.936 observed versions, ba bảng `elements`, `hierarchy`, `bibtex` đã kiểm chứng core. Không chạy parser khi build book.
 
-Milestone 2 tập trung xử lý mã nguồn LaTeX đã thu thập ở Milestone 1 nhằm trích xuất nội dung khoa học thành dữ liệu có cấu trúc.
+Có 30.043 version xuất được finalized tree dưới `include_partial=true`, tương đương 91,22% observed versions; con số này không chứng minh mọi tree đã sạch hoặc đúng ngữ nghĩa. Có 18.078 paper có elements. [Kết quả](m2-results.md) tách empty, partial chưa finalized, failed, missing và pending theo đúng mẫu số.
 
-Hệ thống cần nhận diện các thành phần tài liệu, bảo toàn quan hệ phân cấp và chuẩn hóa nội dung để phục vụ những tác vụ phân tích tiếp theo.
+Snapshot M2 khớp exact hashes của ba bảng và manifest trong release member inputs E1/E3 `e1-d7bb40a`. Đây là bằng chứng lineage đầu vào; chưa có receipts để xác minh từng run training/evaluation E2/E3, và E1 matching cases không phải M2 parsing QC.
 
-## 2. Các nội dung chính
+- [Phương pháp hierarchy và multi-file](m2-methodology.md).
+- [Standardization và dedup](m2-standardization.md).
+- [Kết quả và chất lượng dữ liệu](m2-results.md).
+- [Thời gian, RAM, storage và evidence](m2-performance.md).
+- [Rubric mapping và giới hạn](m2-limitations.md).
+- [Freeze, provenance và tái tạo book](m2-reproducibility.md).
 
-### 2.1. Tập hợp mã nguồn LaTeX
-
-Xác định tệp LaTeX gốc và xử lý các tệp được tham chiếu thông qua `\input` và `\include`, nhằm xây dựng nội dung tài liệu theo đúng thứ tự.
-
-### 2.2. Xây dựng cấu trúc phân cấp
-
-Phân tích cấu trúc tài liệu, bao gồm các thành phần như chương, mục, tiểu mục, đoạn văn và danh sách.
-
-### 2.3. Phân tích các thành phần nội dung
-
-Trích xuất các thành phần chi tiết như câu, biểu thức toán học, hình ảnh và bảng, đồng thời bảo toàn quan hệ với các thành phần cha.
-
-### 2.4. Chuẩn hóa nội dung
-
-Xử lý các lệnh định dạng LaTeX, chuẩn hóa văn bản và biểu thức toán học, đồng thời duy trì những thông tin có ý nghĩa khoa học.
-
-### 2.5. Trích xuất và chuẩn hóa tài liệu tham khảo
-
-Nhận diện các mục tài liệu tham khảo, chuyển đổi thành dữ liệu có cấu trúc và xử lý các khóa trích dẫn liên quan.
-
-### 2.6. Loại bỏ dữ liệu trùng lặp
-
-Phát hiện và hợp nhất những thành phần nội dung hoặc tài liệu tham khảo trùng lặp giữa các phiên bản của cùng một công trình, đồng thời duy trì cấu trúc tài liệu theo từng phiên bản.
-
-### 2.7. Kiểm thử và đánh giá
-
-Đánh giá tính chính xác của quá trình phân tích, khả năng xử lý các trường hợp đặc biệt và hiệu năng của hệ thống.
-
-## 3. Kết quả thực nghiệm
-
-Phần này sẽ trình bày các thống kê về tỷ lệ phân tích thành công, số lượng thành phần được trích xuất, hiệu quả loại bỏ trùng lặp, thời gian xử lý và tài nguyên sử dụng.
-
-Các kết quả sẽ được bổ sung sau khi quá trình tích hợp và kiểm thử hoàn tất.
-
-## 4. Trạng thái thực hiện
-
-**Nội dung Milestone 2 đang được phát triển và hoàn thiện.**
-
-Báo cáo chi tiết về phương pháp triển khai, dữ liệu đầu ra, kết quả thực nghiệm và các hạn chế sẽ được cập nhật tại đây.
+[Rubric M2](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/) được đối chiếu ngày 03/12/2026. Chương này công bố các kết quả có bằng chứng và những phần chưa đo, chưa tuyên bố full rubric compliance.

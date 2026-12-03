@@ -1,0 +1,141 @@
+{
+  "coverage": {
+    "assigned_papers": 5000,
+    "counters": {
+      "bibtex_after": 230176,
+      "bibtex_before": 261196,
+      "bibtex_conflict_fields": 1603,
+      "bibtex_conflicts": 1036,
+      "bibtex_duplicates": 30712,
+      "bibtex_unexportable": 308,
+      "bibtex_unresolved": 308,
+      "citations_unresolved": 106000,
+      "elements_after": 3587038,
+      "elements_before": 4595976,
+      "gather_failed": 58,
+      "missing": 29,
+      "versions_empty": 598,
+      "versions_failed": 79,
+      "versions_parsed": 7509,
+      "versions_partial": 34,
+      "versions_pending": 0,
+      "versions_total": 8249
+    },
+    "missing_coverage_papers": 0,
+    "papers_with_elements": 4505,
+    "processed_papers": 5000,
+    "read_only_m1": true,
+    "scope": "complete_assigned",
+    "unresolved_selected_papers": 0,
+    "version_parse_rate": 0.9102921566250455
+  },
+  "dedup": {
+    "bibtex_after": 230176,
+    "bibtex_before": 261196,
+    "bibtex_duplicates": 30712,
+    "bibtex_unexportable": 308,
+    "bibtex_unresolved": 308,
+    "element_savings_rate": 0.21952638569043878,
+    "elements_after": 3587038,
+    "elements_before": 4595976
+  },
+  "evidence": {
+    "audit": "not_checked",
+    "audit_specific_metrics": null,
+    "checkpoint.json": "not_checked",
+    "errors.json": "not_checked",
+    "qc_120_cases": null,
+    "semantic_parsing_accuracy": null,
+    "version_key_membership": "unavailable"
+  },
+  "performance": {
+    "average_rss_bytes": null,
+    "average_seconds_per_publication": 5.591,
+    "complete_cpu_colab_benchmark": null,
+    "disk_peak_bytes": null,
+    "elapsed_scope": "single_invocation_including_resume",
+    "elapsed_seconds": 27956.565,
+    "output_bytes": 15592452304,
+    "parts_bytes": 15619957120,
+    "peak_rss_bytes": 3447087104,
+    "per_paper_seconds_scope": "coverage_record_may_reuse_shard_time"
+  },
+  "storage": {
+    "declared_output_bytes": 15592452304,
+    "declared_parts_bytes": 15619957120,
+    "measured_parts_bytes": null,
+    "present_bytes": {
+      "bibtex.parquet": 32026254,
+      "bibtex_audit.json": 15283238161,
+      "checkpoint.json": 3256206,
+      "coverage.csv": 301275,
+      "elements.parquet": 240424984,
+      "errors.json": 15134,
+      "hierarchy.parquet": 36461630,
+      "manifest.json": 596637111
+    },
+    "present_core_bytes": 309214143
+  },
+  "structure": {
+    "bibliography_fields_present": {
+      "authors": 172895,
+      "doi": 53134,
+      "journal": 115157,
+      "title": 186824,
+      "url": 39177,
+      "year_invalid": 5,
+      "year_nonmissing": 191229,
+      "year_plausible": 191224
+    },
+    "elements_by_kind": {
+      "block_formula": 183184,
+      "document": 7509,
+      "figure": 53874,
+      "heading": 102720,
+      "item": 98446,
+      "list": 25084,
+      "paragraph": 1161985,
+      "sentence": 1954236
+    },
+    "entry_types": {
+      "article": 118230,
+      "book": 5751,
+      "booklet": 7,
+      "conference": 33,
+      "inbook": 280,
+      "incollection": 1164,
+      "inproceedings": 42151,
+      "manual": 155,
+      "mastersthesis": 46,
+      "misc": 59658,
+      "other_or_missing": 1413,
+      "phdthesis": 443,
+      "proceedings": 17,
+      "techreport": 647,
+      "unpublished": 181
+    },
+    "hierarchy": {
+      "document_roots": 7509,
+      "edges": 4588467,
+      "root_only_versions_unattributed": 54,
+      "semantic_accuracy": null,
+      "structure": "verified",
+      "versions_with_edges": 7455
+    },
+    "papers_with_kind": {
+      "block_formula": 3797,
+      "document": 4505,
+      "figure": 3866,
+      "heading": 4405,
+      "item": 2932,
+      "list": 2932,
+      "paragraph": 4482,
+      "sentence": 4482
+    },
+    "rows": {
+      "bibtex": 230176,
+      "elements": 3587038,
+      "hierarchy": 4588467
+    }
+  }
+}

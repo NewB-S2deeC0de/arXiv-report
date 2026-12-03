@@ -1,0 +1,183 @@
+{
+  "aggregator_observation": {
+    "elapsed_seconds": 753.996065882,
+    "process_rss_at_end_bytes": 286248960,
+    "scope": "report_aggregation_not_parser_benchmark"
+  },
+  "code": {
+    "commit": "1f1ee64f3b7f349075b0221e109791749f60971e",
+    "dirty": false,
+    "module_sha256": {
+      "__init__.py": "f02d5fd671ffdb17edc23a24a17bc715b000bfc130ede8191a34d28d5e3462d3",
+      "bootstrap.py": "83950b37000fb9edafc0c62c9cbf3f3de781daac7c3458a9d4387125ba76abf8",
+      "common.py": "5b927b77384fa9e91cf3bd800b5c8d88087d36d41437047b869d461be31d1a37",
+      "manifest.py": "eea2f23367b77e17f71a8736e966964b21f603c7af7eb7cc0e1a15a47465c3ef",
+      "metrics.py": "3853fc0c2c18ab5aff54898c8ad70d90e298c621cc69a58ddb8dabfd87680b4f",
+      "preflight.py": "bcdac5417bda61b6a9ebbf24ceaf3ee10d1fd3d6ded3e8f1f9e50b957a1e4997",
+      "publish.py": "5ccf14e412f2a9d54f27fbd4d4f3d5586d21a280ccbe31a241ec4c49ecdaa5aa"
+    }
+  },
+  "downstream_lineage": {
+    "e2_e3_run_receipts": "unavailable",
+    "qc": "unavailable",
+    "ranges": [
+      {
+        "binding": "exact_three_tables_and_manifest_sha256",
+        "range": "2024-10_23025_to_2024-11_03798",
+        "status": "verified"
+      },
+      {
+        "binding": "exact_three_tables_and_manifest_sha256",
+        "range": "2024-11_18799_to_2024-12_03847",
+        "status": "verified"
+      },
+      {
+        "binding": "exact_three_tables_and_manifest_sha256",
+        "range": "2025-04_02523_to_2025-04_07522",
+        "status": "verified"
+      },
+      {
+        "binding": "exact_three_tables_and_manifest_sha256",
+        "range": "2025-05_05666_to_2025-05_10665",
+        "status": "verified"
+      }
+    ],
+    "receipt_sha256": "364ae3c45ae01d2fb469d333ab87e1f392995105c97ef5a0bf423eb77e808f7a",
+    "release": "e1-d7bb40a",
+    "same_downstream_snapshot": true,
+    "status": "verified"
+  },
+  "input_fingerprint_scope": "sorted_publication_ids_only_not_source_bytes",
+  "limitations": [
+    "Structural validation is not semantic accuracy.",
+    "Audit missing/present is not audit verification.",
+    "Historical manifests supported only by explicit schema 1/parser 1.0.0 adapter.",
+    "Root-only documents have no version edge attribution.",
+    "E2/E3 execution receipts and M2 QC are not supplied.",
+    "M1 two-source recovery is not synchronized or attributed without paired version evidence."
+  ],
+  "m1_cohort_comparison": {
+    "status": "unavailable",
+    "two_source_recovery_attribution": null
+  },
+  "metric_dictionary_sha256": "b15ea0ec1f533b5d05c94ff27753bf7a97923af0a5d760414b5d21167568277e",
+  "operator_attestation": true,
+  "policy_compatibility": "identical_policy_fingerprints",
+  "policy_review_scope": {
+    "2024-10_23025_to_2024-11_03798": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+    "2024-11_18799_to_2024-12_03847": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+    "2025-04_02523_to_2025-04_07522": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+    "2025-05_05666_to_2025-05_10665": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee"
+  },
+  "production_assignments": true,
+  "ranges": {
+    "2024-10_23025_to_2024-11_03798": {
+      "audit": "not_checked",
+      "config_fingerprint": "ea07fa722cae5581fdda4e979e7715df5eebd898f03a1f003c910287e4f34d42",
+      "core": "verified",
+      "declared_software": {
+        "parser": "1.0.0",
+        "pyarrow": "23.0.1",
+        "python": "3.13.18"
+      },
+      "include_partial": true,
+      "input_sha256": {
+        "bibtex.parquet": "0865180e3060d43c359cd89607433e7f7e28a83764dce73d3ee8b8669b656b2b",
+        "checkpoint.json": "62c33e95a620b0553ceee74e622e9ef96cd1b06f109883530a67481759319d44",
+        "coverage.csv": "edfc444335ea16d0728a1477c22a6c645722bcbea66260f7bbaac000fef914a0",
+        "elements.parquet": "673c3bfc4ae0900f9f8b7f1961ca7cf7fde3f8d27225d7092c6d8fa574aa4c70",
+        "errors.json": "29a66142ebe1c2b157f8ce74397a4dcfc8e4712f9c0bc426bcbf2990e67156ca",
+        "hierarchy.parquet": "ecc29a5b68d75c83873cb0e6a5bb207de470b474c22c6e899400ef245b94dc9f",
+        "manifest.json": "504583e7aa12571db9e80fc32d38a396050a0cfb0b9ef52ddc5f5d0a18095003"
+      },
+      "manifest_schema": 1,
+      "parser_version": "1.0.0",
+      "policy_fingerprint": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+      "population_fingerprint": "a3d8ad6cb400cb91c4d05f5a107acbbb911b2a0c9bb36b0fe341a1333e14e4b0",
+      "schema_fingerprint": "0756b0f681c8782cd3dff4286b61c4466ac69918146235979ca5bf3ecbab3aa2"
+    },
+    "2024-11_18799_to_2024-12_03847": {
+      "audit": "not_present",
+      "config_fingerprint": "8640294c35a36a9666fbd46ab6fde978ba4aa5e2211da5cd875d9f9efeae43e8",
+      "core": "verified",
+      "declared_software": {
+        "parser": "1.0.0",
+        "pyarrow": "23.0.1",
+        "python": "3.13.18"
+      },
+      "include_partial": true,
+      "input_sha256": {
+        "bibtex.parquet": "e3d5de400898030f996742ab2932daa6651391e45d1de16fb50cfd72614047ad",
+        "checkpoint.json": "8fcdd11f36aab5ef9e7993f9568d3db8217f11bf245de7fc379c1b53da887fb7",
+        "coverage.csv": "b41346e64f4ed4b2b8d9026a3b270d488a290b3902050569446ffa06ee6d3fba",
+        "elements.parquet": "eca7465ea5fcad8edbb3ef86fa8f4f840beeecbc33457c432fca5c172ec2e513",
+        "errors.json": "32071b7c3881f11f49bdb5bcdde3353296fe1a5698c9a084ab74e1c567bbbe25",
+        "hierarchy.parquet": "083f6fe08aa7baf2da3526ec6bdc65b39a386b0d5149d2421c2f37b9e3ceaa47",
+        "manifest.json": "3153175859b3ed21306f7484a28697a6fea4babc6c9ce145b22c5ea2ed411e63"
+      },
+      "manifest_schema": 1,
+      "parser_version": "1.0.0",
+      "policy_fingerprint": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+      "population_fingerprint": "367f03375926c8ed4a82ed0283c369e8413b6c04c178a40a9abd0be4af8376e4",
+      "schema_fingerprint": "0756b0f681c8782cd3dff4286b61c4466ac69918146235979ca5bf3ecbab3aa2"
+    },
+    "2025-04_02523_to_2025-04_07522": {
+      "audit": "not_checked",
+      "config_fingerprint": "4e003643cd48757029634e5bb7fdecaf4fc2234d5a41afcddbe9cb60e0c79d3e",
+      "core": "verified",
+      "declared_software": {
+        "parser": "1.0.0",
+        "pyarrow": "23.0.1",
+        "python": "3.13.18"
+      },
+      "include_partial": true,
+      "input_sha256": {
+        "bibtex.parquet": "11ae36c03c33814c02fc9722b7ae1cadd6ed277b94da957adb346ffdd2e0f467",
+        "checkpoint.json": "dc9d310b7a040c52aaa134002cbecbcea835e485d5b8589245afd05460528923",
+        "coverage.csv": "ed7310f099798b7af801a02cf126f7d7091e1fe223ae42ac4764274f91a16699",
+        "elements.parquet": "55f40993dd84f727b2a408401957e42ab67a7e7c86a3a4b3a180a91c7f226f80",
+        "errors.json": "c8d6414669e920a2709b7fb97cb601d13ab91def82391d16642e6adb9c7197a5",
+        "hierarchy.parquet": "8403d5a218d1f567a2078b47e6c90bb48293aded7dea8eb123c64009e4c9df04",
+        "manifest.json": "d99fa41f5915b7111ed2ea4e52d9f582536539630b26a403a4dc5734b1ca302a"
+      },
+      "manifest_schema": 1,
+      "parser_version": "1.0.0",
+      "policy_fingerprint": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+      "population_fingerprint": "27a19355ff5ea490bc122dfcb8a5e852a79e3a79f7f2aca7e31827a29f80ec8e",
+      "schema_fingerprint": "0756b0f681c8782cd3dff4286b61c4466ac69918146235979ca5bf3ecbab3aa2"
+    },
+    "2025-05_05666_to_2025-05_10665": {
+      "audit": "not_present",
+      "config_fingerprint": "1811ed3cf034f19c1a217c23e4f5cb42dfdfa06ccec65b36ba0b1410c188a782",
+      "core": "verified",
+      "declared_software": {
+        "parser": "1.0.0",
+        "pyarrow": "23.0.1",
+        "python": "3.13.18"
+      },
+      "include_partial": true,
+      "input_sha256": {
+        "bibtex.parquet": "09d4c8ea00bc18417a5310fbe84ef17f44c48796f7b6c0c7cf163d146dd9a519",
+        "checkpoint.json": "2415179086a24268841dabe654e090a66ffda11c4639111c022d10cae190693e",
+        "coverage.csv": "0d4ef902739e3202382782b4d5b8e822e0e4ff94e9fdc52d2d06f26409777c85",
+        "elements.parquet": "0eea014458b41bc06dbb86e6120b6f904106ae89c6271a1f781e3ba13ecfbf7f",
+        "errors.json": "6a6ac344351d8576df6b7977d6d40704b2cfc9d9c62bd08ba35affe652046e6d",
+        "hierarchy.parquet": "f2fed8841ae5986d44a46e255c16e71eb42b03f4aa77d358b9c5c74e4a09e0d6",
+        "manifest.json": "b009684fe559e023f2d6cfadf47be7e4c5b0750e644a3ed5379bcf5a78516264"
+      },
+      "manifest_schema": 1,
+      "parser_version": "1.0.0",
+      "policy_fingerprint": "b353faffd8857dd4bbb02ea5046e17afe5d9f7d63328e5cd09568265e5e81eee",
+      "population_fingerprint": "3000bdb956525ee63608fc788ef7ac4f6a20a0f2c09b61740dd0412d457e1a2b",
+      "schema_fingerprint": "0756b0f681c8782cd3dff4286b61c4466ac69918146235979ca5bf3ecbab3aa2"
+    }
+  },
+  "schema_version": 1,
+  "software": {
+    "ijson": "3.4.0.post0",
+    "ijson_backend": "yajl2_c",
+    "pyarrow": "23.0.1",
+    "python": "3.13.18"
+  },
+  "tool": "m2_report/1.0.0"
+}
