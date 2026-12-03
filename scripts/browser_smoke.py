@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
+import json
 import os
 import shutil
 import tempfile
@@ -11,6 +12,20 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from validate_m1_inputs import ROOT, require
+from m2_output_contract import PAGES, HEADINGS, matches_figures, verify_page
+
+def images_state(driver):
+    return driver.execute_script('return [...document.querySelectorAll("img")].map(x=>({ok:x.complete&&x.naturalWidth>0,alt:x.alt}))')
+
+
+def route_errors(driver):
+    errors=[e for e in driver.get_log('browser') if e['level']=='SEVERE']
+    for entry in driver.get_log('performance'):
+        message=json.loads(entry['message'])['message']
+        if message['method']=='Network.responseReceived' and message['params']['response']['status']>=400:
+            errors.append({'network_status':message['params']['response']['status'],'url':message['params']['response']['url']})
+    require(not errors,'Browser/network errors: '+str(errors)[:500])
+
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -28,18 +43,34 @@ with tempfile.TemporaryDirectory(prefix='m1-browser-') as directory:
         base=f'http://127.0.0.1:{server.server_port}/arXiv-report/'
         for width in [1440,390]:
             driver.set_window_size(width,1000)
-            for route,ntables,nimages in [('results/',4,3),('performance/',4,3)]:
+            for route,ntables,nimages in [('results/',4,3),('performance/',4,3),('m2-results/',12,7),('m2-performance/',4,2)]:
                 driver.get(base+route)
                 WebDriverWait(driver,30).until(lambda d:len(d.find_elements('css selector','table'))>=ntables)
                 WebDriverWait(driver,30).until(lambda d:len(d.find_elements('css selector','img'))>=nimages)
-                images=driver.execute_script('return [...document.querySelectorAll("img")].map(x=>({ok:x.complete&&x.naturalWidth>0,alt:x.alt}))')
+                if route.startswith('m2-'):
+                    name=route.strip('/')
+                    WebDriverWait(driver,30).until(lambda d:matches_figures(name,images_state(d)))
+                    tables=driver.execute_script("""return [...document.querySelectorAll('section[id^="M2-C"]')].filter(s=>s.querySelector('table')).map(s=>s.id)""")
+                    verify_page(name,tables,images_state(driver))
+                    require(driver.find_element('tag name','h1').text==HEADINGS[name],'Wrong M2 heading/route')
+                    require(driver.execute_script('return [...document.querySelectorAll("table")].every(t=>{const p=t.parentElement;return p.scrollWidth<=p.clientWidth+1||getComputedStyle(p).overflowX==="auto"})'),'Missing horizontal table scroll container')
+                WebDriverWait(driver,30).until(lambda d:all(x['ok'] for x in images_state(d)))
+                images=images_state(driver)
                 require(all(x['ok'] and x['alt'] for x in images),'Broken image or missing alt')
                 require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'Page-level horizontal overflow')
                 require('Traceback' not in driver.find_element('tag name','body').text,'Traceback in DOM')
-                driver.save_screenshot(f'/tmp/m1-{route.strip("/")}-{width}.png')
+                route_errors(driver)
+                driver.save_screenshot(f'/tmp/book-{route.strip("/")}-{width}.png')
                 print(f'PASS DOM: {route} width={width}, tables/images present, no page overflow')
-        for route in ['','overview/','methodology/','limitations/','reproducibility/','overview-1/']:
-            driver.get(base+route);WebDriverWait(driver,15).until(lambda d:len(d.find_elements('tag name','h1'))>0)
+            for route in ('overview-1','m2-methodology','m2-standardization','m2-limitations','m2-reproducibility'):
+                driver.get(base+route+'/')
+                WebDriverWait(driver,30).until(lambda d:d.find_element('tag name','h1').text==HEADINGS[route])
+                require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'M2 narrative page overflow')
+                driver.save_screenshot(f'/tmp/book-{route}-{width}.png')
+                route_errors(driver)
+                print(f'PASS route: {route} width={width}, expected heading and no overflow')
+        for route in ['','overview/' ,'methodology/','limitations/','reproducibility/','overview-1/','m2-methodology/','m2-standardization/','m2-limitations/','m2-reproducibility/']:
+            driver.get(base+route);WebDriverWait(driver,15).until(lambda d:len(d.find_elements('tag name','h1'))>0);route_errors(driver)
         errors=[e for e in driver.get_log('browser') if e['level']=='SEVERE']
         require(not errors,'Browser console errors: '+str(errors)[:500])
         print('PASS browser: index, M1/M2 navigation and base-path assets; no severe console errors')

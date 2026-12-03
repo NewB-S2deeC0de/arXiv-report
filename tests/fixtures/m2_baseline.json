@@ -1,0 +1,89 @@
+{
+  "elements_by_kind": {
+    "block_formula": 698072,
+    "document": 30043,
+    "figure": 218644,
+    "heading": 402480,
+    "item": 341380,
+    "list": 93669,
+    "paragraph": 4430341,
+    "sentence": 7548128
+  },
+  "papers_with_kind": {
+    "block_formula": 15204,
+    "document": 18078,
+    "figure": 15629,
+    "heading": 17578,
+    "item": 11693,
+    "list": 11694,
+    "paragraph": 17936,
+    "sentence": 17936
+  },
+  "bibliography_fields_present": {
+    "authors": 666646,
+    "doi": 219687,
+    "journal": 452856,
+    "title": 722715,
+    "url": 152658,
+    "year_invalid": 16,
+    "year_nonmissing": 739167,
+    "year_plausible": 739151
+  },
+  "entry_types": {
+    "article": 463745,
+    "book": 22449,
+    "booklet": 45,
+    "conference": 195,
+    "inbook": 1271,
+    "incollection": 4763,
+    "inproceedings": 152668,
+    "manual": 661,
+    "mastersthesis": 366,
+    "misc": 240533,
+    "other_or_missing": 5275,
+    "phdthesis": 1722,
+    "proceedings": 130,
+    "techreport": 2696,
+    "unpublished": 651
+  },
+  "coverage": {
+    "assigned_papers": 20000,
+    "processed_papers": 20000,
+    "missing_coverage_papers": 0,
+    "papers_with_elements": 18078,
+    "version_parse_rate": 0.9121629827544329
+  },
+  "counters": {
+    "versions_total": 32936,
+    "versions_parsed": 30043,
+    "versions_empty": 2220,
+    "versions_partial": 223,
+    "versions_failed": 327,
+    "missing": 123,
+    "versions_pending": 0,
+    "gather_failed": 205,
+    "elements_before": 17513522,
+    "elements_after": 13762757,
+    "bibtex_before": 1019509,
+    "bibtex_after": 897170,
+    "bibtex_duplicates": 120875,
+    "bibtex_unexportable": 1464,
+    "bibtex_unresolved": 1464,
+    "citations_unresolved": 433939,
+    "bibtex_conflicts": 3832,
+    "bibtex_conflict_fields": 5510
+  },
+  "rows": {
+    "elements": 13762757,
+    "hierarchy": 17483479,
+    "bibtex": 897170
+  },
+  "performance": {
+    "observed_invocation_elapsed_sum_seconds": 75281.923,
+    "observed_process_peak_rss_bytes": 3447087104,
+    "rss_ranges_measured": 4
+  },
+  "storage": {
+    "present_core_bytes": 1204180182
+  }
+}

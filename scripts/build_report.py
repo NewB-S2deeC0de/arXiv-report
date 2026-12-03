@@ -6,8 +6,10 @@ import shutil
 import subprocess
 import sys
 from validate_m1_inputs import ROOT, validate
+from validate_m2_inputs import validate as validate_m2
 
 validate()
+validate_m2()
 os.chdir(ROOT)
 shutil.rmtree(ROOT/'_build',ignore_errors=True)
 env=dict(os.environ,MPLBACKEND='Agg',BASE_URL=os.environ.get('BASE_URL','/arXiv-report'))
@@ -18,3 +20,5 @@ print(re.sub(r'(?i)(token=)[^\s]+',r'\1[redacted]',result.stdout))
 if result.returncode or re.search(r'Traceback|Error executing|execution failed',result.stdout,re.I):
     sys.exit(result.returncode or 1)
 subprocess.run([sys.executable,str(ROOT/'scripts/smoke_m1_html.py')],check=True)
+
+subprocess.run([sys.executable,str(ROOT/'scripts/smoke_m2_html.py')],check=True)
