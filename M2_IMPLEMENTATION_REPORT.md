@@ -147,3 +147,11 @@ Local unit/regression tests sau sửa: **100 passed** (92 cũ + 8 mới), exit 0
 EVIDENCE-01 giữ nguyên: không tạo supplemental per-paper metrics, không suy joint distribution/accuracy hoặc benchmark mới. Không sửa handoff/oracle, M1 pages/data hoặc upstream freeze. Không merge/deploy; verification Pages sau merge vẫn là bước phải được chủ repo cho phép riêng.
 
 Remote run [47033190052](https://github.com/NewB-S2deeC0de/arXiv-report/actions/runs/47033190052) trên commit `3f85a7e` xác nhận checkout/baseline, validators, 100 tests, clean build và negative harnesses PASS. Browser gate mới phát hiện MyST dùng `text/plain` làm HTML alt, bỏ qua alt trong PNG metadata, nên DOM vẫn chứa tên object mặc định. Run này **FAILED ở browser**, không phải dữ liệu/checksum/P1; không ghi nhận nó là CI xanh. Renderer M2 đã đổi sang raw MIME bundle với caption đầy đủ ở cả text/plain và PNG metadata, giữ gate kiểm hình cụ thể. Có thêm regression test cho MIME alt; không sửa renderer M1 hoặc frozen inputs.
+
+### Remote verification sau sửa review
+
+[PR #2](https://github.com/NewB-S2deeC0de/arXiv-report/pull/2) mở vào main, không auto-merge. [Actions run 47033822599](https://github.com/NewB-S2deeC0de/arXiv-report/actions/runs/47033822599) trên code commit **`fe97325e9ab7095d213e49c2e21aac94d6de407e`** đã **SUCCESS** trên fresh runner: full checkout và immutable baseline diagnostic PASS, hai validators PASS, **101 tests PASS**, clean executed build PASS, M1/M2 negative harnesses PASS, exact-output browser smoke PASS. PR preview và browser screenshots đã upload; Upload Pages/deploy **SKIPPED**. Đây là remote evidence thật, bổ sung/thay thế trạng thái pending ở những phần lịch sử phía trên; run 47033190052 vẫn được giữ là failed, không che lịch sử.
+
+M2 images hiện có descriptive alt thật trong hydrated DOM. Các kiểm tra exact output vẫn hoạt động khi thay chart bằng ảnh không liên quan hoặc bỏ secondary table. Không đổi figures/tables/cohorts/metrics nguồn. M1 pages/data/renderer và 12 M2 hashes vẫn nguyên; EVIDENCE-01 vẫn là gap, không có supplemental metric mới.
+
+Commit cập nhật đoạn kết quả này chỉ thay tài liệu. Trạng thái CI của HEAD cuối được xác minh riêng và ghi trong mô tả PR/phản hồi bàn giao; không nhúng SHA của chính commit tài liệu vào file. Không merge/deploy; main workflow/Pages sau merge chỉ được chạy theo quyết định của chủ repo.
