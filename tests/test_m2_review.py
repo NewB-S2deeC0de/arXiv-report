@@ -33,3 +33,15 @@ def test_specific_output_loss_is_rejected(failure):
     if failure=='not_loaded':images[0]['ok']=False
     if failure=='removed_secondary_table':tables.remove('M2-C1-status')
     with pytest.raises(ValueError):verify_page('m2-results',tables,images)
+
+
+def test_m2_image_alt_is_in_plain_mime_for_myst(monkeypatch):
+    import m2_report as report
+    captured=[]
+    monkeypatch.setattr(report,'display',lambda value,**kwargs:captured.append((value,kwargs)))
+    fig,ax=report.plt.subplots();ax.plot([0,1],[0,1])
+    report.figure('M2-test-F','Synthetic chart',fig,'Synthetic cohort only.')
+    data,options=captured[0]
+    assert data['text/plain'].startswith('M2-test-F — Synthetic chart')
+    assert options['raw'] is True and data['image/png']
+    assert options['metadata']['image/png']['alt']==data['text/plain']

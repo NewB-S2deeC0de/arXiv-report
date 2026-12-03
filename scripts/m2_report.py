@@ -3,12 +3,13 @@ from pathlib import Path
 import sys
 import html
 import io
+import base64
 import hashlib
 import uuid
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from IPython.display import display, HTML, Image
+from IPython.display import display, HTML
 
 
 def repo_root(start=None):
@@ -51,7 +52,10 @@ def table(identifier,title,rows,source):
 def figure(identifier,title,fig,caption):
     fig.suptitle(title,fontsize=12);fig.tight_layout()
     buffer=io.BytesIO();fig.savefig(buffer,format='png',bbox_inches='tight')
-    display(Image(data=buffer.getvalue(),alt=identifier+' — '+title+'. '+caption));plt.close(fig)
+    alt=identifier+' — '+title+'. '+caption
+    display({'image/png':base64.b64encode(buffer.getvalue()).decode('ascii'),'text/plain':alt},
+            raw=True,metadata={'image/png':{'alt':alt}})
+    plt.close(fig)
     display(HTML('<p><strong>'+identifier+'</strong> · '+html.escape(caption)+'</p>'))
 
 
