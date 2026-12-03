@@ -135,3 +135,13 @@ Clean clone của commit `a2193432693bdecbc1e8a3f5440d53a56576a107`, virtualenv 
 Final artifact: `/tmp/m2-book-clean-checkout/_build/html/`. Logs review local: `/tmp/m2-final-validation.log`, `/tmp/m2-final-tests.log`, `/tmp/m2-final-build.log`, `/tmp/m2-final-negative-m1.log`, `/tmp/m2-final-negative-m2.log`, `/tmp/m2-final-browser.log`. Không commit artifacts/logs/screenshots.
 
 Commit tài liệu bàn giao chỉ thêm báo cáo này, không đổi implementation đã kiểm thử. Không có blocker triển khai local. Remote CI và final production acceptance vẫn pending review/push/PR/merge/deploy được cho phép riêng; không có hành động đó trong task.
+
+## Sửa theo review 6d4d02a — 03/12/2026
+
+P1-01 được xác nhận: test M1 invariance dùng immutable baseline `3b90e03`, trong khi Actions checkout mặc định depth=1 không bảo đảm có object đó. Workflow nay dùng **fetch-depth: 0** và chạy `git cat-file -e '3b90e039389e043029ea5ea155f585d3b1c481f6^{commit}'` trước cài đặt/tests. Không skip hoặc đổi baseline của test. Các kết quả full-clone local ở phần trước không được coi là bằng chứng checkout CI cũ hoạt động.
+
+P3-01 được harden: contract chung kiểm từng primary/secondary table ID và từng figure alt prefix theo đúng trang, riêng static executed outputs và hydrated DOM. Browser chờ đúng hình mong đợi tải xong; hình không liên quan không bù được figure thiếu. Kiểm heading/overflow các trang narrative M2 ở desktop/mobile, kiểm console và HTTP error sau mỗi route; PR upload screenshots riêng. Không dùng pixel assertions.
+
+Local unit/regression tests sau sửa: **100 passed** (92 cũ + 8 mới), exit 0; hai validators/hash snapshots PASS. Thêm targeted failures cho unrelated/replaced/removed/duplicate/unloaded figure và secondary table thiếu. Full build/negative/browser và remote CI của bản sửa đang được kiểm chứng; kết quả remote mới nhất được ghi ở PR, không đồng nhất với local acceptance trước đây.
+
+EVIDENCE-01 giữ nguyên: không tạo supplemental per-paper metrics, không suy joint distribution/accuracy hoặc benchmark mới. Không sửa handoff/oracle, M1 pages/data hoặc upstream freeze. Không merge/deploy; verification Pages sau merge vẫn là bước phải được chủ repo cho phép riêng.

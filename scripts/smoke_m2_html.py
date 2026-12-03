@@ -5,6 +5,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 from validate_m2_inputs import ROOT,need
+from m2_output_contract import PAGES, verify_page
 
 OUT=ROOT/'_build/html'
 ROUTES=('overview','methodology','results','performance','limitations','reproducibility','overview-1',
@@ -26,6 +27,16 @@ for route in ('',*ROUTES):
         target=OUT/path
         need(target.exists() or (target/'index.html').exists(),'M2 route/asset missing')
 books=[json.loads(p.read_text()) for p in (ROOT/'_build/execute').glob('*.ipynb')]
+for book in books:
+    entries=[o for c in book['cells'] if c['cell_type']=='code' for o in c['outputs']]
+    rendered=' '.join(o.get('data',{}).get('text/html','') for o in entries)
+    if 'id="M2-C1"' in rendered or 'id="M2-C9"' in rendered:
+        route='m2-results' if 'id="M2-C1"' in rendered else 'm2-performance'
+        tables=re.findall(r'<section id="(M2-C[^"]+)"',rendered)
+        images=[{'alt':o.get('metadata',{}).get('image/png',{}).get('alt',''),'ok':bool(o['data']['image/png'])} for o in entries if 'image/png' in o.get('data',{})]
+        verify_page(route,tables,images)
+        page=(OUT/(route+'.json')).read_text()
+        for identifier in (*PAGES[route]['tables'],*PAGES[route]['figures']):need(identifier in page,'M2 specific output absent from target page')
 outputs={}
 for chapter in ('m1','m2'):
     selected=[]
