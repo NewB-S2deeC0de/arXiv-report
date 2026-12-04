@@ -1,0 +1,20 @@
+{
+  "files": {
+    "m1_telemetry.json": "825a74b8f3e889e6b7379b91335bde9b24f4a08e6bcc0e2e05b7f0f2ac355285",
+    "m2_coverage.json": "60ea2ec236759852f5941e8dd4879f5022febab86425520513309e426aa32fb4",
+    "metric_dictionary.md": "e64ff6adaa089db260f8460c284fe4046edcb45faafc7ec0ac77698a62714518",
+    "per_range/2024-10_23025_to_2024-11_03798/m2_coverage.json": "422a9bbc1dd8621eb1324257c37d6608156fe0646ba948c56a9289d78a21fb24",
+    "per_range/2024-10_23025_to_2024-11_03798/summary.json": "4239f1452368ea988bf04ddf646158771aeca2cb786ebfa2a75f5576743be448",
+    "per_range/2024-11_18799_to_2024-12_03847/m2_coverage.json": "a06e0ded06991c5af44a6ac33309847db1ff37dc1c265ef182c2166c4efd2dea",
+    "per_range/2024-11_18799_to_2024-12_03847/summary.json": "a950984f7a88cf1836563de00c2bc125d6657189159f3dc96f67e327034c4189",
+    "per_range/2025-04_02523_to_2025-04_07522/m2_coverage.json": "d8270f2ff55d55e862ff0305f748cd19b5973be517993c9e3d04575de3764e42",
+    "per_range/2025-04_02523_to_2025-04_07522/summary.json": "1ad940dd10c1c25a4c98feda7d50c1de55fbd25d263f1d4f691e68eb79d38001",
+    "per_range/2025-05_05666_to_2025-05_10665/m2_coverage.json": "16c3b6671c4eab8579df8c0a9405d24cd458637b29b5e5c7b3dfe98a87686aad",
+    "per_range/2025-05_05666_to_2025-05_10665/summary.json": "55befe4466c377a550780f459230cef03b8c124a307fe209a1d0287caa74b8b0",
+    "provenance.json": "a9e93125014f389f1589c5bf94aee93934407caab0af9e3bcf1b1ec6ada660e7",
+    "storage.json": "21c89f8eded636e09f2027144e3035ebf295127ba2e9d7f9050cb5242ebf1be7",
+    "summary.json": "1edc93a9184faa779ae0c190912e1f41e7e00b2a861a3314dfccfc551cc47cef"
+  },
+  "reviewed_producer_commit": "fe3499b97d0f90611201c613007af2e00a699fa6",
+  "schema_version": 1
+}

@@ -1,0 +1,279 @@
+{
+  "m1_telemetry": {
+    "api_wait_coverage_complete": false,
+    "api_wait_seconds": null,
+    "availability": {
+      "checkpoint.json": 7,
+      "complete_wall": 7,
+      "environment.json": 7,
+      "events.jsonl": 7,
+      "expected_runs": 7,
+      "incomplete_wall": 0,
+      "logs_partial": 0,
+      "logs_unverified": 0,
+      "logs_valid": 7,
+      "matching_frozen_receipt": 7,
+      "missing_wall": 0,
+      "observed_runs": 7,
+      "paper_metrics.csv": 7,
+      "paper_metrics_rows": 10072,
+      "resources.csv": 7,
+      "runs_positive_resource_intervals": 7,
+      "summary.json": 7
+    },
+    "baseline_preserved": true,
+    "caveat": "Current telemetry remains separate candidate evidence even when aggregate values match. Frozen receipt matches gate observations. Sampled RSS includes process and children, may miss spikes/shared pages; no extrapolation or wait subtraction.",
+    "clock_quality": {
+      "events": {
+        "max_absolute_utc_elapsed_difference_seconds": 0.005423216000053799,
+        "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+        "utc_backwards_steps": 0,
+        "utc_samples": 92097
+      },
+      "resources": {
+        "max_absolute_utc_elapsed_difference_seconds": 1.3168685869995898,
+        "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+        "utc_backwards_steps": 0,
+        "utc_samples": 38019
+      }
+    },
+    "cohort": "exact_frozen_contributing_run_ids",
+    "comparison_to_frozen": {
+      "active_wall_seconds": "matches_frozen_aggregate",
+      "discovery_observed_span_seconds": "matches_frozen_aggregate",
+      "paper_observed_span_mean_seconds": "matches_frozen_aggregate",
+      "paper_observed_span_sample_count": "matches_frozen_aggregate",
+      "resource_sample_count": "matches_frozen_aggregate",
+      "rss_peak_bytes": "matches_frozen_aggregate",
+      "rss_sampled_seconds": "matches_frozen_aggregate",
+      "rss_time_weighted_mean_bytes": "matches_frozen_aggregate"
+    },
+    "conclusion": "no_new_complete_telemetry",
+    "denominator": 7,
+    "effective_crawler_seconds": null,
+    "environment_field_presence_only": {
+      "authentication": 7,
+      "config": 7,
+      "cpu_count": 7,
+      "disk_free_bytes": 7,
+      "packages": 7,
+      "python": 7,
+      "ram_available_bytes": 7,
+      "started_at": 7
+    },
+    "evidence": "observed_partial",
+    "ignored_noncontributing_runs": 0,
+    "mean_active_seconds_per_assigned_paper": null,
+    "observed_candidate_metrics": {
+      "active_wall_seconds": 29696.214395387,
+      "discovery_observed_span_seconds": 777.2105807519999,
+      "paper_observed_span_mean_seconds": 7731.318470738922,
+      "paper_observed_span_sample_count": 5000,
+      "resource_sample_count": 38019,
+      "rss_peak_bytes": 478089216.0,
+      "rss_sampled_seconds": 29694.895519305,
+      "rss_time_weighted_mean_bytes": 388612097.5423582
+    },
+    "schema_version": 1,
+    "scope": "frozen_contributing_sessions_only",
+    "time_window": "frozen_sessions_with_current_files",
+    "units": {
+      "availability": "runs_or_artifacts",
+      "rss": "bytes",
+      "rss_sampled_duration": "seconds",
+      "wall_discovery_paper": "seconds"
+    }
+  },
+  "m2_coverage_evidence": "verified_frozen",
+  "range": "2025-04_02523_to_2025-04_07522",
+  "schema_version": 1,
+  "storage": {
+    "canonical": {
+      "aggregator_scan_seconds": 20.07982652099963,
+      "aggregator_scope": "metadata_inventory_not_producer_time",
+      "assigned_folders_missing": null,
+      "assigned_folders_present": 3,
+      "budgets": {
+        "max_depth": 64,
+        "max_dirs": 1000000,
+        "max_entries_per_dir": 100000,
+        "max_files": 5000000,
+        "max_seconds": 20,
+        "scratch_bytes": 536870912
+      },
+      "categories": {
+        "canonical_corpus": {
+          "complete_logical_bytes": null,
+          "files": 40,
+          "observed_bytes_lower_bound": 672180,
+          "state": "partial"
+        },
+        "canonical_exports": {
+          "complete_logical_bytes": null,
+          "files": 0,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        },
+        "canonical_logs": {
+          "complete_logical_bytes": null,
+          "files": 7,
+          "observed_bytes_lower_bound": 36427610,
+          "state": "partial"
+        },
+        "canonical_metrics": {
+          "complete_logical_bytes": null,
+          "files": 35,
+          "observed_bytes_lower_bound": 3428479,
+          "state": "partial"
+        },
+        "canonical_other": {
+          "complete_logical_bytes": null,
+          "files": 1,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        },
+        "canonical_progress": {
+          "complete_logical_bytes": null,
+          "files": 10,
+          "observed_bytes_lower_bound": 25984273,
+          "state": "partial"
+        },
+        "m2_audit": {
+          "complete_logical_bytes": null,
+          "files": 0,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        },
+        "m2_core": {
+          "complete_logical_bytes": null,
+          "files": 0,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        },
+        "m2_metadata": {
+          "complete_logical_bytes": null,
+          "files": 0,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        },
+        "m2_other": {
+          "complete_logical_bytes": null,
+          "files": 0,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        },
+        "m2_parts": {
+          "complete_logical_bytes": null,
+          "files": 0,
+          "observed_bytes_lower_bound": 0,
+          "state": "partial"
+        }
+      },
+      "caveat": "Logical bytes per regular path, not quota, allocated blocks, historical final size or peak. Category completeness conservative after any traversal error.",
+      "classification_version": 1,
+      "cohort": "selected_root_only",
+      "complete_logical_bytes": null,
+      "config_hash": "b01c7f815ee0ab1a3b084533337af038b9574bd843475d1f6ccccbc98ef3cba1",
+      "counts": {
+        "directories": 39,
+        "files": 93,
+        "hardlinked_paths": 0,
+        "unknown_paper_folders": 0
+      },
+      "denominator": "observed_regular_file_paths",
+      "direct_parsed_bytes": {},
+      "direct_parsed_status": {
+        "_parts": {
+          "logical_bytes": null,
+          "state": "not_present"
+        },
+        "bibtex.parquet": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 31948606,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "bibtex_audit.json": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 15100572867,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "checkpoint.json": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 3252003,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "coverage.csv": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 301224,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "elements.parquet": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 233264708,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "errors.json": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 13057,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "hierarchy.parquet": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 33988232,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        },
+        "manifest.json": {
+          "content_verified": false,
+          "evidence": "verified_current_metadata",
+          "logical_bytes": 835751,
+          "scope": "direct_entry_stat_only",
+          "state": "complete"
+        }
+      },
+      "errors": {
+        "traversal_budget": 1
+      },
+      "evidence": "observed_partial",
+      "finished_at": "2026-12-04T07:56:02.809773+00:00",
+      "observation": "one_pass_with_operator_attestation_not_cryptographic_tree_freeze",
+      "observed_bytes_lower_bound": 66512542,
+      "scope": "canonical_m1_plus_separate_parsed_categories",
+      "started_at": "2026-12-04T07:55:42.729979+00:00",
+      "state": "partial",
+      "subtype_bytes": {
+        "markers": 2365,
+        "metadata": 556621,
+        "other": 65840362,
+        "references": 46319,
+        "retained_tex": 66875
+      },
+      "unique_physical_bytes": null,
+      "units": "logical_bytes_per_regular_path"
+    },
+    "selected_export_nonadditive": {
+      "complete_logical_bytes": 43553455,
+      "errors": {},
+      "evidence": "verified_current_metadata",
+      "files": 9,
+      "observed_at": "2026-12-04T07:56:07.712897+00:00",
+      "observed_bytes_lower_bound": 43553455,
+      "scope": "selected_frozen_export_nonadditive",
+      "state": "complete"
+    },
+    "virtual_recovery_overlay_bytes": null
+  }
+}

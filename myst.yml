@@ -27,6 +27,10 @@ project:
         - file: m2/m2-performance.md
         - file: m2/m2-limitations.md
         - file: m2/m2-reproducibility.md
+    - title: Supplemental evidence
+      children:
+        - file: m2/supplemental-evidence.md
+        - file: docs/supplemental-inputs.md
 site:
   template: https://github.com/myst-templates/book-theme/archive/4c368fe4d6f73889e273b4e85a12dd7136fb50e4.zip
   title: arXiv Project Report

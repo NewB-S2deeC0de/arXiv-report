@@ -1,6 +1,12 @@
 # MyST build outputs
 _build/
 .venv/
-node_modules/
+node_modules
 __pycache__/
 .ipynb_checkpoints/
+
+# Keep implementation reports and task notes local.
+*[Ii][Mm][Pp][Ll][Ee][Mm][Ee][Nn][Tt][Aa][Tt][Ii][Oo][Nn]*.[Mm][Dd]
+*[Ii][Mm][Pp][Ll][Ee][Mm][Ee][Nn][Tt][Ii][Oo][Nn]*.[Mm][Dd]
+*[Ii][Mm][Pp][Ll][Ee][Nn][Mm][Ee][Nn][Tt][Ii][Oo][Nn]*.[Mm][Dd]
+.local-implementation-reports/

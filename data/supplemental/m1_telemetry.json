@@ -1,0 +1,396 @@
+{
+  "api_wait_seconds": null,
+  "availability": {
+    "checkpoint.json": 45,
+    "complete_wall": 37,
+    "environment.json": 45,
+    "events.jsonl": 42,
+    "expected_runs": 45,
+    "incomplete_wall": 8,
+    "logs_valid": 42,
+    "matching_frozen_receipt": 45,
+    "observed_runs": 45,
+    "paper_metrics.csv": 40,
+    "paper_metrics_rows": 34126,
+    "resources.csv": 41,
+    "runs_positive_resource_intervals": 41,
+    "summary.json": 40
+  },
+  "baseline": {
+    "active_wall_seconds": 222564.847325914,
+    "calendar_elapsed_seconds": 781486.319771,
+    "discovery_observed_span_seconds": 4676.865477409,
+    "disk_observed_peak_bytes": 4420495884.0,
+    "disk_peak_scope": "session_touched_paths",
+    "export_snapshot_logical_bytes": 161764597,
+    "final_data_logical_bytes": null,
+    "mean_active_seconds_per_assigned_paper": null,
+    "paper_observed_span_mean_seconds": 2328.00827864548,
+    "paper_observed_span_sample_count": 20000,
+    "resource_sample_count": 146648,
+    "rss_peak_bytes": 478089216.0,
+    "rss_sampled_seconds": 127496.34952123697,
+    "rss_time_weighted_mean_bytes": 345339637.65507895,
+    "sessions": 45,
+    "wall_time_coverage_complete": false,
+    "wall_time_measured_sessions": 45
+  },
+  "candidate_group": {
+    "evidence": "observed_partial",
+    "paper_observed_span_mean_seconds": 2328.00827864548,
+    "paper_observed_span_sample_count": 20000,
+    "resource_sample_count": 146648,
+    "rss_peak_bytes": 478089216.0,
+    "rss_sampled_seconds": 127496.349521237,
+    "rss_time_weighted_mean_bytes": 345339637.65507716,
+    "scope": "current_matching_frozen_receipt_observations_only"
+  },
+  "caveat": "Frozen baseline unchanged. New observations are scoped candidates, not amendments to historical run coverage.",
+  "conclusion": "no_new_complete_telemetry",
+  "effective_crawler_seconds": null,
+  "evidence": "verified_frozen",
+  "mean_active_seconds_per_assigned_paper": null,
+  "per_range": {
+    "2024-10_23025_to_2024-11_03798": {
+      "api_wait_coverage_complete": false,
+      "api_wait_seconds": null,
+      "availability": {
+        "checkpoint.json": 17,
+        "complete_wall": 12,
+        "environment.json": 17,
+        "events.jsonl": 16,
+        "expected_runs": 17,
+        "incomplete_wall": 5,
+        "logs_partial": 0,
+        "logs_unverified": 0,
+        "logs_valid": 16,
+        "matching_frozen_receipt": 17,
+        "missing_wall": 0,
+        "observed_runs": 17,
+        "paper_metrics.csv": 14,
+        "paper_metrics_rows": 7381,
+        "resources.csv": 15,
+        "runs_positive_resource_intervals": 15,
+        "summary.json": 14
+      },
+      "baseline_preserved": true,
+      "caveat": "Current telemetry remains separate candidate evidence even when aggregate values match. Frozen receipt matches gate observations. Sampled RSS includes process and children, may miss spikes/shared pages; no extrapolation or wait subtraction.",
+      "clock_quality": {
+        "events": {
+          "max_absolute_utc_elapsed_difference_seconds": 0.002661175999946863,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 78345
+        },
+        "resources": {
+          "max_absolute_utc_elapsed_difference_seconds": 0.7056659409990971,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 45621
+        }
+      },
+      "cohort": "exact_frozen_contributing_run_ids",
+      "comparison_to_frozen": {
+        "active_wall_seconds": "matches_frozen_aggregate",
+        "discovery_observed_span_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_mean_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_sample_count": "matches_frozen_aggregate",
+        "resource_sample_count": "matches_frozen_aggregate",
+        "rss_peak_bytes": "candidate_or_missing_differs_from_frozen",
+        "rss_sampled_seconds": "matches_frozen_aggregate",
+        "rss_time_weighted_mean_bytes": "matches_frozen_aggregate"
+      },
+      "conclusion": "no_new_complete_telemetry",
+      "denominator": 17,
+      "effective_crawler_seconds": null,
+      "environment_field_presence_only": {
+        "authentication": 17,
+        "config": 17,
+        "cpu_count": 17,
+        "disk_free_bytes": 17,
+        "packages": 17,
+        "python": 17,
+        "ram_available_bytes": 17,
+        "started_at": 17
+      },
+      "evidence": "observed_partial",
+      "ignored_noncontributing_runs": 0,
+      "mean_active_seconds_per_assigned_paper": null,
+      "observed_candidate_metrics": {
+        "active_wall_seconds": 68910.622288752,
+        "discovery_observed_span_seconds": 940.8679514740002,
+        "paper_observed_span_mean_seconds": 299.8646797271714,
+        "paper_observed_span_sample_count": 5000,
+        "resource_sample_count": 45621,
+        "rss_peak_bytes": 453189632.0,
+        "rss_sampled_seconds": 41162.257241256,
+        "rss_time_weighted_mean_bytes": 376077807.5755587
+      },
+      "schema_version": 1,
+      "scope": "frozen_contributing_sessions_only",
+      "time_window": "frozen_sessions_with_current_files",
+      "units": {
+        "availability": "runs_or_artifacts",
+        "rss": "bytes",
+        "rss_sampled_duration": "seconds",
+        "wall_discovery_paper": "seconds"
+      }
+    },
+    "2024-11_18799_to_2024-12_03847": {
+      "api_wait_coverage_complete": false,
+      "api_wait_seconds": null,
+      "availability": {
+        "checkpoint.json": 8,
+        "complete_wall": 7,
+        "environment.json": 8,
+        "events.jsonl": 7,
+        "expected_runs": 8,
+        "incomplete_wall": 1,
+        "logs_partial": 0,
+        "logs_unverified": 0,
+        "logs_valid": 7,
+        "matching_frozen_receipt": 8,
+        "missing_wall": 0,
+        "observed_runs": 8,
+        "paper_metrics.csv": 7,
+        "paper_metrics_rows": 6139,
+        "resources.csv": 7,
+        "runs_positive_resource_intervals": 7,
+        "summary.json": 7
+      },
+      "baseline_preserved": true,
+      "caveat": "Current telemetry remains separate candidate evidence even when aggregate values match. Frozen receipt matches gate observations. Sampled RSS includes process and children, may miss spikes/shared pages; no extrapolation or wait subtraction.",
+      "clock_quality": {
+        "events": {
+          "max_absolute_utc_elapsed_difference_seconds": 0.0010974599990731804,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 19127
+        },
+        "resources": {
+          "max_absolute_utc_elapsed_difference_seconds": 0.6054841429995577,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 23858
+        }
+      },
+      "cohort": "exact_frozen_contributing_run_ids",
+      "comparison_to_frozen": {
+        "active_wall_seconds": "matches_frozen_aggregate",
+        "discovery_observed_span_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_mean_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_sample_count": "matches_frozen_aggregate",
+        "resource_sample_count": "matches_frozen_aggregate",
+        "rss_peak_bytes": "matches_frozen_aggregate",
+        "rss_sampled_seconds": "matches_frozen_aggregate",
+        "rss_time_weighted_mean_bytes": "matches_frozen_aggregate"
+      },
+      "conclusion": "no_new_complete_telemetry",
+      "denominator": 8,
+      "effective_crawler_seconds": null,
+      "environment_field_presence_only": {
+        "authentication": 8,
+        "config": 8,
+        "cpu_count": 8,
+        "disk_free_bytes": 8,
+        "packages": 8,
+        "python": 8,
+        "ram_available_bytes": 8,
+        "started_at": 8
+      },
+      "evidence": "observed_partial",
+      "ignored_noncontributing_runs": 0,
+      "mean_active_seconds_per_assigned_paper": null,
+      "observed_candidate_metrics": {
+        "active_wall_seconds": 62964.41277897201,
+        "discovery_observed_span_seconds": 838.9022081689998,
+        "paper_observed_span_mean_seconds": 139.25691090358924,
+        "paper_observed_span_sample_count": 5000,
+        "resource_sample_count": 23858,
+        "rss_peak_bytes": 303505408.0,
+        "rss_sampled_seconds": 22142.657915323,
+        "rss_time_weighted_mean_bytes": 268896697.3986671
+      },
+      "schema_version": 1,
+      "scope": "frozen_contributing_sessions_only",
+      "time_window": "frozen_sessions_with_current_files",
+      "units": {
+        "availability": "runs_or_artifacts",
+        "rss": "bytes",
+        "rss_sampled_duration": "seconds",
+        "wall_discovery_paper": "seconds"
+      }
+    },
+    "2025-04_02523_to_2025-04_07522": {
+      "api_wait_coverage_complete": false,
+      "api_wait_seconds": null,
+      "availability": {
+        "checkpoint.json": 7,
+        "complete_wall": 7,
+        "environment.json": 7,
+        "events.jsonl": 7,
+        "expected_runs": 7,
+        "incomplete_wall": 0,
+        "logs_partial": 0,
+        "logs_unverified": 0,
+        "logs_valid": 7,
+        "matching_frozen_receipt": 7,
+        "missing_wall": 0,
+        "observed_runs": 7,
+        "paper_metrics.csv": 7,
+        "paper_metrics_rows": 10072,
+        "resources.csv": 7,
+        "runs_positive_resource_intervals": 7,
+        "summary.json": 7
+      },
+      "baseline_preserved": true,
+      "caveat": "Current telemetry remains separate candidate evidence even when aggregate values match. Frozen receipt matches gate observations. Sampled RSS includes process and children, may miss spikes/shared pages; no extrapolation or wait subtraction.",
+      "clock_quality": {
+        "events": {
+          "max_absolute_utc_elapsed_difference_seconds": 0.005423216000053799,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 92097
+        },
+        "resources": {
+          "max_absolute_utc_elapsed_difference_seconds": 1.3168685869995898,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 38019
+        }
+      },
+      "cohort": "exact_frozen_contributing_run_ids",
+      "comparison_to_frozen": {
+        "active_wall_seconds": "matches_frozen_aggregate",
+        "discovery_observed_span_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_mean_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_sample_count": "matches_frozen_aggregate",
+        "resource_sample_count": "matches_frozen_aggregate",
+        "rss_peak_bytes": "matches_frozen_aggregate",
+        "rss_sampled_seconds": "matches_frozen_aggregate",
+        "rss_time_weighted_mean_bytes": "matches_frozen_aggregate"
+      },
+      "conclusion": "no_new_complete_telemetry",
+      "denominator": 7,
+      "effective_crawler_seconds": null,
+      "environment_field_presence_only": {
+        "authentication": 7,
+        "config": 7,
+        "cpu_count": 7,
+        "disk_free_bytes": 7,
+        "packages": 7,
+        "python": 7,
+        "ram_available_bytes": 7,
+        "started_at": 7
+      },
+      "evidence": "observed_partial",
+      "ignored_noncontributing_runs": 0,
+      "mean_active_seconds_per_assigned_paper": null,
+      "observed_candidate_metrics": {
+        "active_wall_seconds": 29696.214395387,
+        "discovery_observed_span_seconds": 777.2105807519999,
+        "paper_observed_span_mean_seconds": 7731.318470738922,
+        "paper_observed_span_sample_count": 5000,
+        "resource_sample_count": 38019,
+        "rss_peak_bytes": 478089216.0,
+        "rss_sampled_seconds": 29694.895519305,
+        "rss_time_weighted_mean_bytes": 388612097.5423582
+      },
+      "schema_version": 1,
+      "scope": "frozen_contributing_sessions_only",
+      "time_window": "frozen_sessions_with_current_files",
+      "units": {
+        "availability": "runs_or_artifacts",
+        "rss": "bytes",
+        "rss_sampled_duration": "seconds",
+        "wall_discovery_paper": "seconds"
+      }
+    },
+    "2025-05_05666_to_2025-05_10665": {
+      "api_wait_coverage_complete": false,
+      "api_wait_seconds": null,
+      "availability": {
+        "checkpoint.json": 13,
+        "complete_wall": 11,
+        "environment.json": 13,
+        "events.jsonl": 12,
+        "expected_runs": 13,
+        "incomplete_wall": 2,
+        "logs_partial": 0,
+        "logs_unverified": 0,
+        "logs_valid": 12,
+        "matching_frozen_receipt": 13,
+        "missing_wall": 0,
+        "observed_runs": 13,
+        "paper_metrics.csv": 12,
+        "paper_metrics_rows": 10534,
+        "resources.csv": 12,
+        "runs_positive_resource_intervals": 12,
+        "summary.json": 12
+      },
+      "baseline_preserved": true,
+      "caveat": "Current telemetry remains separate candidate evidence even when aggregate values match. Frozen receipt matches gate observations. Sampled RSS includes process and children, may miss spikes/shared pages; no extrapolation or wait subtraction.",
+      "clock_quality": {
+        "events": {
+          "max_absolute_utc_elapsed_difference_seconds": 0.002121930999919641,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 51389
+        },
+        "resources": {
+          "max_absolute_utc_elapsed_difference_seconds": 19.74452606900013,
+          "scope": "diagnostics_only_monotonic_metrics_remain_candidate",
+          "utc_backwards_steps": 0,
+          "utc_samples": 39150
+        }
+      },
+      "cohort": "exact_frozen_contributing_run_ids",
+      "comparison_to_frozen": {
+        "active_wall_seconds": "matches_frozen_aggregate",
+        "discovery_observed_span_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_mean_seconds": "matches_frozen_aggregate",
+        "paper_observed_span_sample_count": "matches_frozen_aggregate",
+        "resource_sample_count": "matches_frozen_aggregate",
+        "rss_peak_bytes": "matches_frozen_aggregate",
+        "rss_sampled_seconds": "matches_frozen_aggregate",
+        "rss_time_weighted_mean_bytes": "matches_frozen_aggregate"
+      },
+      "conclusion": "no_new_complete_telemetry",
+      "denominator": 13,
+      "effective_crawler_seconds": null,
+      "environment_field_presence_only": {
+        "authentication": 13,
+        "config": 13,
+        "cpu_count": 13,
+        "disk_free_bytes": 13,
+        "packages": 13,
+        "python": 13,
+        "ram_available_bytes": 13,
+        "started_at": 13
+      },
+      "evidence": "observed_partial",
+      "ignored_noncontributing_runs": 0,
+      "mean_active_seconds_per_assigned_paper": null,
+      "observed_candidate_metrics": {
+        "active_wall_seconds": 60993.59786280299,
+        "discovery_observed_span_seconds": 2119.884737014,
+        "paper_observed_span_mean_seconds": 1141.593053212238,
+        "paper_observed_span_sample_count": 5000,
+        "resource_sample_count": 39150,
+        "rss_peak_bytes": 438652928.0,
+        "rss_sampled_seconds": 34496.538845353,
+        "rss_time_weighted_mean_bytes": 320479933.3144839
+      },
+      "schema_version": 1,
+      "scope": "frozen_contributing_sessions_only",
+      "time_window": "frozen_sessions_with_current_files",
+      "units": {
+        "availability": "runs_or_artifacts",
+        "rss": "bytes",
+        "rss_sampled_duration": "seconds",
+        "wall_discovery_paper": "seconds"
+      }
+    }
+  },
+  "schema_version": 1
+}
