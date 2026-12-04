@@ -32,6 +32,8 @@ def validate_projection(path,expected_sha256,*,docs=None):
             key,paper=row['range_key'],row['arxiv_id'];need(key in expected and paper in expected[key] and paper not in seen,'Projection ID assignment/duplicate');seen.add(paper);values={}
             for field in FIELDS[2:]:
                 v=row[field];need(v.isascii() and v.isdecimal() and len(v)<=12,'Projection numeric counter');values[field]=int(v)
+            need(sum(values[f] for f in ('versions_parsed','versions_empty','versions_partial','versions_pending','versions_failed','missing'))==values['versions_total'],'Projection status partition')
+            need(values['gather_failed']<=values['versions_failed'],'Projection gather-failed subset')
             need(values['versions_parsed']<=values['versions_total'],'Projection paired counts');counts[key].update(values);joint[key][values['versions_total'],values['versions_parsed']]+=1
     need(seen==set.union(*expected.values()),'Projection exact 20000 IDs required')
     for key in RANGES:

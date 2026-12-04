@@ -50,8 +50,12 @@ def render():
         {'Kiểm tra':'Tính đại diện / cross-version dedup','Kết quả':'Không chứng minh: chỉ bốn bài một version'},
     ],'Warnings là các diagnostic occurrences, không phải số bài lỗi. Validation cấu trúc không chứng minh semantic accuracy. Full archive chỉ được kiểm tra trong workspace private; public CI xác minh aggregate receipt và consistency.')
     pr=docs['projection-review.json']
+    from validate_version_coverage import validate as validate_release
+    release=validate_release()
+    released=release is not None and release['release']['release_status']=='public_release_authorized'
+    release_text='Được phép phát hành; xem trang Version coverage theo publication và CSV download' if released else 'Chưa phát hành theo yêu cầu; không có public download'
     table('FINAL-PROJECTION','Projection theo ID: đã nghiệm thu private',[
         {'Metric':'Publication IDs duy nhất / đủ assigned cohort','Giá trị':pr['rows']},
         {'Metric':'So sánh counter theo đúng ID với source CSV và sealed audit','Giá trị':pr['per_id_counter_comparisons']},
-        {'Metric':'Công bố CSV theo ID','Giá trị':'Chưa phát hành theo yêu cầu; không có public download'},
+        {'Metric':'Công bố CSV theo ID','Giá trị':release_text},
     ],'SHA projection '+pr['projection_sha256']+'. Row-level verification bổ sung cho aggregate checks; không coi việc khớp aggregate tự nó phát hiện được hoán vị ID.')

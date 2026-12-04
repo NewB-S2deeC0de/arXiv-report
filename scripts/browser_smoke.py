@@ -86,6 +86,45 @@ with tempfile.TemporaryDirectory(prefix='m1-browser-') as directory:
             require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'CPU page overflow')
             require('92,38%' in driver.find_element('tag name','body').text,'Missing staging-dominated scope')
             route_errors(driver);driver.save_screenshot(f'/tmp/book-cpu-microbenchmark-{width}.png')
+            from validate_version_coverage import validate as validate_coverage,PROJECTION_SHA
+            import hashlib
+            from urllib.request import urlopen
+            from selenium.webdriver.support.ui import Select
+            coverage=validate_coverage()
+            if coverage is not None:
+                driver.get(base+'m2-version-coverage/')
+                WebDriverWait(driver,30).until(lambda d:d.find_elements('id','coverage-download-link'))
+                href=driver.find_element('id','coverage-download-link').get_attribute('href')
+                require(href==base+'assets/coverage_by_publication.csv','Coverage project-base download URL')
+                with urlopen(href) as response:download=response.read()
+                require(hashlib.sha256(download).hexdigest()==PROJECTION_SHA,'Browser download exact hash')
+                driver.get(driver.find_element('id','coverage-lookup-link').get_attribute('href'))
+                WebDriverWait(driver,30).until(lambda d:d.execute_script("return document.documentElement.dataset.verified==='true'"))
+                require(len(driver.find_elements('css selector','#coverage-body tr'))==50,'Lookup bounded DOM')
+                first=driver.find_element('css selector','#coverage-body tr td').text
+                driver.find_element('id','next').click()
+                require(driver.find_element('css selector','#coverage-body tr td').text!=first,'Next page does not advance')
+                driver.find_element('id','previous').click()
+                require(driver.find_element('css selector','#coverage-body tr td').text==first,'Previous page mismatch')
+                search=driver.find_element('id','publication-search');ranges=Select(driver.find_element('id','range-filter'))
+                for key in sorted({row['range_key'] for row in coverage['rows']}):
+                    ranges.select_by_value(key)
+                    require(driver.find_element('id','lookup-status').get_attribute('data-matches')=='5000','Range population')
+                    group=[row for row in coverage['rows'] if row['range_key']==key]
+                    for row in (group[0],group[-1]):
+                        search.clear();search.send_keys(row['arxiv_id'])
+                        require(driver.find_element('id','lookup-status').get_attribute('data-matches')=='1','Representative ID lookup')
+                        cells=[cell.text for cell in driver.find_elements('css selector','#coverage-body tr td')]
+                        require(cells[:10]==[row[field] for field in coverage['release']['fields']],'Lookup ID/counter correspondence')
+                    search.clear()
+                ranges.select_by_value('');search.send_keys('0000.00000')
+                require(not driver.find_elements('css selector','#coverage-body tr'),'Absent ID not empty')
+                require(driver.execute_script('return coverageFraction(0,0)')=='N/A','Zero denominator fraction')
+                search.clear()
+                require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'Lookup page overflow')
+                require(len(driver.find_elements('css selector','#coverage-body tr'))<=50,'Lookup rendered entire cohort')
+                route_errors(driver);driver.save_screenshot(f'/tmp/book-coverage-lookup-{width}.png')
+                print(f'PASS coverage lookup width={width}: first/last per range, absent ID, range/page controls, exact download')
             driver.get(base+'requirements-audit/')
             WebDriverWait(driver,30).until(lambda d:d.find_element('tag name','h1').text=='Đối chiếu yêu cầu M1/M2 và evidence còn thiếu')
             require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'Requirement audit overflow')

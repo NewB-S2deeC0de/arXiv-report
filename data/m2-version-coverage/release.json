@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "release_status": "public_release_authorized",
+  "projection_sha256": "dea7a59846e78f447c21627676ed158fb978ad26614509ed45fb8797f0380d45",
+  "source_marker_sha256": "75840f0d658bc671009ea8c2e4bdc9a67cfe6df337f507129dcb5764334056f3",
+  "private_source_csv_sha256": "f5a5056bc41890d29393bff12255fea7cb5aa52fc8765bd11ea85565e5f1727b",
+  "fields": [
+    "arxiv_id",
+    "range_key",
+    "versions_total",
+    "versions_parsed",
+    "versions_empty",
+    "versions_partial",
+    "versions_pending",
+    "versions_failed",
+    "missing",
+    "gather_failed"
+  ],
+  "rows": 20000,
+  "per_range_rows": 5000
+}

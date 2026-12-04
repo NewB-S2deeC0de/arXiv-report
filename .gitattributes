@@ -1,0 +1,2 @@
+# Preserve the independently reviewed projection bytes, including CRLF.
+data/m2-version-coverage/coverage_by_publication.csv -text whitespace=cr-at-eol
