@@ -13,6 +13,7 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from validate_m1_inputs import ROOT, require
 from m2_output_contract import PAGES, HEADINGS, matches_figures, verify_page
+from validate_supplemental_inputs import validate as validate_supplemental
 
 def images_state(driver):
     return driver.execute_script('return [...document.querySelectorAll("img")].map(x=>({ok:x.complete&&x.naturalWidth>0,alt:x.alt}))')
@@ -65,6 +66,12 @@ with tempfile.TemporaryDirectory(prefix='m1-browser-') as directory:
             driver.get(base+'supplemental-evidence/')
             WebDriverWait(driver,30).until(lambda d:d.find_elements('css selector','section[id="SUP-STATUS"] table'))
             require(driver.find_element('tag name','h1').text=='Supplemental evidence và trạng thái tiếp nhận','Supplemental heading')
+            if validate_supplemental() is not None:
+                expected={'SUP-STATUS','SUP-COVERAGE','SUP-STORAGE','SUP-STORAGE-CATEGORIES','SUP-DIRECT','SUP-M1'}
+                tables=set(driver.execute_script("return [...document.querySelectorAll('section[id^=SUP-]')].filter(s=>s.querySelector('table')).map(s=>s.id)"))
+                require(tables==expected,'Supplemental table contract')
+                WebDriverWait(driver,30).until(lambda d:any(x['ok'] and x['alt'].startswith('SUP-COVERAGE-F — ') for x in images_state(d)))
+                require('Chưa nhận hash độc lập' not in driver.find_element('tag name','body').text,'Accepted handoff shown as pending')
             require('Traceback' not in driver.find_element('tag name','body').text,'Supplemental traceback')
             require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'Supplemental overflow')
             route_errors(driver)

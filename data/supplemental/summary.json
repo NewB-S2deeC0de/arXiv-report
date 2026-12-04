@@ -1,0 +1,8 @@
+{
+  "assigned_papers": 20000,
+  "m1_conclusion": "no_new_complete_telemetry",
+  "m2_coverage_evidence": "verified_frozen",
+  "production": true,
+  "schema_version": 1,
+  "storage_state": "partial"
+}

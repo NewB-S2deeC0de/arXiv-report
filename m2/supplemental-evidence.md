@@ -6,7 +6,7 @@ kernelspec:
 
 # Supplemental evidence và trạng thái tiếp nhận
 
-Trang này bổ sung evidence cho M1/M2, giữ nguyên 12 + 12 file frozen và các kết luận đã xác minh. Khi chưa có handoff cùng 14 hash độc lập được review, book vẫn build từ frozen baseline và hiển thị các khoảng trống. Handoff được khai báo nhưng sai hash/schema/lineage phải làm build thất bại.
+Trang này bổ sung evidence cho M1/M2, giữ nguyên 12 + 12 file frozen và các kết luận đã xác minh. Handoff production đã được tiếp nhận qua 14 SHA-256 độc lập; storage giữ trạng thái partial trên bốn range. Projection theo ID được chuẩn bị riêng để review, chưa phát hành. Khi chưa có handoff cùng 14 hash độc lập được review, book vẫn build từ frozen baseline và hiển thị các khoảng trống. Handoff được khai báo nhưng sai hash/schema/lineage phải làm build thất bại.
 
 ```{code-cell} python
 :tags: [hide-input]
