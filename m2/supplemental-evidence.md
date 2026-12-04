@@ -29,3 +29,5 @@ Benchmark CPU cohort nhỏ là thí nghiệm riêng, không thay thế historica
 ## Tái lập và review
 
 Xem [hướng dẫn supplemental](../docs/supplemental-inputs.md). [M1 hiệu năng](../m1/performance.md), [M1 giới hạn](../m1/limitations.md), [M1 tái lập](../m1/reproducibility.md), [M2 kết quả](m2-results.md), [M2 hiệu năng](m2-performance.md), [M2 giới hạn](m2-limitations.md) và [M2 tái lập](m2-reproducibility.md) giữ nguyên byte theo baseline, tiếp tục dùng đúng scope frozen.
+
+Evidence mới, tách khỏi baseline: [CPU microbenchmark đã nghiệm thu](cpu-microbenchmark.md) và [đối chiếu yêu cầu](../docs/requirements-audit.md). Projection theo ID đã nghiệm thu private nhưng chưa phát hành.

@@ -12,6 +12,8 @@ validate()
 validate_m2()
 from validate_supplemental_inputs import validate as validate_supplemental
 validate_supplemental()
+from validate_final_review import validate as validate_final
+validate_final()
 os.chdir(ROOT)
 shutil.rmtree(ROOT/'_build',ignore_errors=True)
 env=dict(os.environ,MPLBACKEND='Agg',BASE_URL=os.environ.get('BASE_URL','/arXiv-report'))
@@ -26,3 +28,5 @@ subprocess.run([sys.executable,str(ROOT/'scripts/smoke_m1_html.py')],check=True)
 subprocess.run([sys.executable,str(ROOT/'scripts/smoke_m2_html.py')],check=True)
 
 subprocess.run([sys.executable,str(ROOT/'scripts/smoke_supplemental_html.py')],check=True)
+
+subprocess.run([sys.executable,str(ROOT/'scripts/smoke_final_review_html.py')],check=True)
