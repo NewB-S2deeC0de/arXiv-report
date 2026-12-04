@@ -11,7 +11,7 @@ from validate_m1_inputs import ROOT, require
 for mode in ('missing','corrupt'):
     with tempfile.TemporaryDirectory(prefix='m1-negative-') as tmp:
         dest=Path(tmp)
-        for name in ('m1','m2','scripts','tests','data'):shutil.copytree(ROOT/name,dest/name,ignore=shutil.ignore_patterns('__pycache__'))
+        for name in ('m1','m2','scripts','tests','data','docs'):shutil.copytree(ROOT/name,dest/name,ignore=shutil.ignore_patterns('__pycache__'))
         for name in ('myst.yml','index.md'):shutil.copyfile(ROOT/name,dest/name)
         (dest/'node_modules').symlink_to(ROOT/'node_modules',target_is_directory=True)
         p=dest/'data/m1/summary.json'
