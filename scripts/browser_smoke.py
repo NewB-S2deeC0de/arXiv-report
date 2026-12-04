@@ -10,6 +10,7 @@ import threading
 import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from validate_m1_inputs import ROOT, require
 from m2_output_contract import PAGES, HEADINGS, matches_figures, verify_page
@@ -120,7 +121,10 @@ with tempfile.TemporaryDirectory(prefix='m1-browser-') as directory:
                 ranges.select_by_value('');search.send_keys('0000.00000')
                 require(not driver.find_elements('css selector','#coverage-body tr'),'Absent ID not empty')
                 require(driver.execute_script('return coverageFraction(0,0)')=='N/A','Zero denominator fraction')
-                search.clear()
+                search.send_keys(Keys.CONTROL,'a');search.send_keys(Keys.BACKSPACE)
+                require(driver.find_element('id','lookup-status').get_attribute('data-matches')=='20000','Clearing search did not restore cohort')
+                require(len(driver.find_elements('css selector','#coverage-body tr'))==50,'Restored lookup bounded page')
+                driver.execute_script('window.scrollTo(0,0)')
                 require(driver.execute_script('return document.documentElement.scrollWidth<=window.innerWidth+1'),'Lookup page overflow')
                 require(len(driver.find_elements('css selector','#coverage-body tr'))<=50,'Lookup rendered entire cohort')
                 route_errors(driver);driver.save_screenshot(f'/tmp/book-coverage-lookup-{width}.png')
