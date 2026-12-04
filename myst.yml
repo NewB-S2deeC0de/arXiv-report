@@ -31,6 +31,8 @@ project:
       children:
         - file: m2/supplemental-evidence.md
         - file: docs/supplemental-inputs.md
+        - file: m2/cpu-microbenchmark.md
+        - file: docs/requirements-audit.md
 site:
   template: https://github.com/myst-templates/book-theme/archive/4c368fe4d6f73889e273b4e85a12dd7136fb50e4.zip
   title: arXiv Project Report

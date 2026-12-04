@@ -19,7 +19,7 @@ def render():
         {'Evidence':'Coverage','Trạng thái':'Verified frozen; 20.000 publication'},
         {'Evidence':'Storage','Trạng thái':st['state']},
         {'Evidence':'Runtime','Trạng thái':docs['provenance.json']['code']['commit']},
-        {'Evidence':'Benchmark CPU / keyed projection','Trạng thái':'Artifact riêng, chưa được trang này xác nhận/phát hành'},
+        {'Evidence':'Benchmark CPU / keyed projection','Trạng thái':'Xem nghiệm thu CPU riêng; projection private đã review, chưa phát hành'},
     ],'data/supplemental-receipt.json; 14 SHA-256 đối chiếu độc lập tại build time.')
     table('SUP-COVERAGE','Coverage theo cặp publication',[{'Metric':k,'Giá trị':v} for k,v in c['categories'].items()]+[
         {'Metric':'Macro parsed fraction (denominator > 0)','Giá trị':c['macro_parsed_fraction']['value'] if c['macro_parsed_fraction'] else None},

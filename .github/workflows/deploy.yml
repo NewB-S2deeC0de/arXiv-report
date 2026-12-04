@@ -32,10 +32,12 @@ jobs:
       - run: python scripts/validate_m1_inputs.py
       - run: python scripts/validate_m2_inputs.py
       - run: python scripts/validate_supplemental_inputs.py
+      - run: python scripts/validate_final_review.py
       - run: python -m pytest -q
       - run: python scripts/build_report.py
       - run: python scripts/check_negative_build.py
       - run: python scripts/check_negative_m2_build.py
+      - run: python scripts/check_negative_final_build.py
       - uses: browser-actions/setup-chrome@v2
         id: chrome
         with:
