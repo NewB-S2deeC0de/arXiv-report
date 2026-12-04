@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tra cứu version coverage M2</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#172033;margin:0;background:#fff}main{max-width:1200px;margin:auto;padding:24px}h1{font-size:1.8rem;line-height:1.25}a{color:#1555a2}code{overflow-wrap:anywhere}label{display:flex;flex-direction:column;gap:6px;font-weight:600}.filters{display:flex;gap:16px;align-items:end;flex-wrap:wrap}.filters label{flex:1;min-width:220px}input,select,button{font:inherit;min-height:44px;padding:8px;border:1px solid #9aa7b8;border-radius:4px;max-width:100%}input,select{width:100%}button{cursor:pointer;background:#f3f6fa}button:disabled{cursor:default;opacity:.5}.table-wrap{max-width:100%;overflow-x:auto;border:1px solid #cbd2dc;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:10px;border-bottom:1px solid #dce1e8;text-align:right;white-space:nowrap}th{background:#f3f6fa}th:first-child,td:first-child{text-align:left}caption{text-align:left;padding:10px;font-weight:600}.pagination{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.notice{padding:12px;background:#f1f6fc;border-left:4px solid #1555a2}.error{color:#a01818}p{overflow-wrap:anywhere}@media(max-width:500px){main{padding:16px}.filters{display:block}.filters label{min-width:0;margin-bottom:12px}h1{font-size:1.5rem}}
+</style>
+</head>
+<body><main>
+<p><a href="../m2-version-coverage/">← Báo cáo M2 và provenance</a></p>
+<h1>Tra cứu version coverage M2</h1>
+<p class="notice" id="release-state">__RELEASE_STATUS__</p>
+<p>20.000 publication thuộc bốn range đã verify; hiển thị tối đa 50 dòng/trang. Các count không chứng minh semantic accuracy hoặc exact historical version membership. Empty/partial/missing/failed được giữ riêng; parsed fraction là parsed/observed, N/A nếu observed bằng 0.</p>
+<p><a id="csv-download" href="coverage_by_publication.csv" download="coverage_by_publication.csv">Tải CSV đầy đủ (10 cột)</a><br>SHA-256: <code id="csv-sha">__CSV_SHA256__</code></p>
+<div class="filters"><label for="publication-search">Tìm arXiv ID<input id="publication-search" type="search" placeholder="Nhập ID hoặc một phần ID" autocomplete="off" aria-controls="coverage-table"></label><label for="range-filter">Range<select id="range-filter" aria-controls="coverage-table"><option value="">Tất cả bốn range</option></select></label></div>
+<p id="lookup-status" role="status" aria-live="polite">Đang tải và kiểm tra SHA-256 của CSV…</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Coverage theo arXiv ID"><table id="coverage-table"><caption>Observed/parsed version counts và các trạng thái còn lại</caption><thead><tr><th scope="col">arxiv_id</th><th scope="col">range_key</th><th scope="col">Observed</th><th scope="col">Parsed</th><th scope="col">Empty</th><th scope="col">Partial</th><th scope="col">Pending</th><th scope="col">Failed</th><th scope="col">Missing</th><th scope="col">Gather failed</th><th scope="col">Parsed / observed</th></tr></thead><tbody id="coverage-body"></tbody></table></div>
+<nav class="pagination" aria-label="Phân trang"><button id="previous" disabled>Trang trước</button><span id="page-status"></span><button id="next" disabled>Trang sau</button></nav>
+<script>
+'use strict';
+const expectedSHA = '__CSV_SHA256__';
+const fields = ['arxiv_id','range_key','versions_total','versions_parsed','versions_empty','versions_partial','versions_pending','versions_failed','missing','gather_failed'];
+const pageSize=50;let rows=[],filtered=[],page=0;
+const search=document.getElementById('publication-search'),range=document.getElementById('range-filter'),body=document.getElementById('coverage-body'),status=document.getElementById('lookup-status');
+function coverageFraction(parsed,total){return total>0?(100*parsed/total).toFixed(2)+'%':'N/A';}
+function render(){
+  body.replaceChildren();const start=page*pageSize;
+  for(const row of filtered.slice(start,start+pageSize)){
+    const tr=document.createElement('tr');for(const field of fields){const td=document.createElement('td');td.textContent=row[field];tr.append(td);}
+    const td=document.createElement('td');td.textContent=coverageFraction(row.versions_parsed,row.versions_total);tr.append(td);body.append(tr);
+  }
+  status.textContent=filtered.length.toLocaleString('vi-VN')+' kết quả / '+rows.length.toLocaleString('vi-VN')+' publication đã verify';status.dataset.matches=String(filtered.length);status.dataset.total=String(rows.length);
+  const pages=Math.ceil(filtered.length/pageSize);document.getElementById('page-status').textContent=pages?'Trang '+(page+1)+' / '+pages:'Không có ID phù hợp';
+  document.getElementById('previous').disabled=page===0;document.getElementById('next').disabled=page+1>=pages;
+}
+function filter(){const q=search.value.trim().toLowerCase();filtered=rows.filter(r=>(!q||r.arxiv_id.toLowerCase().includes(q))&&(!range.value||r.range_key===range.value));page=0;render();}
+search.addEventListener('input',filter);range.addEventListener('change',filter);document.getElementById('previous').addEventListener('click',()=>{if(page>0){page--;render();}});document.getElementById('next').addEventListener('click',()=>{if((page+1)*pageSize<filtered.length){page++;render();}});
+(async()=>{
+ try{
+  const response=await fetch('coverage_by_publication.csv',{cache:'no-cache'});if(!response.ok)throw Error('CSV download HTTP '+response.status);
+  const bytes=await response.arrayBuffer();const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');if(digest!==expectedSHA)throw Error('CSV SHA-256 mismatch');
+  const lines=new TextDecoder('utf-8',{fatal:true}).decode(bytes).trimEnd().split(/\r?\n/);if(lines.shift()!==fields.join(','))throw Error('CSV header mismatch');
+  const seen=new Set();rows=lines.map(line=>{const values=line.split(',');if(values.length!==fields.length)throw Error('CSV column mismatch');const r={};fields.forEach((k,i)=>{r[k]=i<2?values[i]:Number(values[i]);if(i>=2&&(!/^\d+$/.test(values[i])||!Number.isSafeInteger(r[k])))throw Error('Invalid counter');});if(seen.has(r.arxiv_id))throw Error('Duplicate ID');seen.add(r.arxiv_id);if(r.versions_parsed+r.versions_empty+r.versions_partial+r.versions_pending+r.versions_failed+r.missing!==r.versions_total||r.gather_failed>r.versions_failed)throw Error('Status partition mismatch');return r;});
+  if(rows.length!==20000)throw Error('CSV row count mismatch');const ranges=[...new Set(rows.map(r=>r.range_key))].sort();if(ranges.length!==4||ranges.some(k=>rows.filter(r=>r.range_key===k).length!==5000))throw Error('Range population mismatch');
+  for(const key of ranges){const option=document.createElement('option');option.value=key;option.textContent=key;range.append(option);}
+  document.documentElement.dataset.verified='true';filter();
+ }catch(error){rows=[];filtered=[];body.replaceChildren();status.textContent='Không thể hiển thị dữ liệu chưa verify: '+error.message;status.className='error';document.documentElement.dataset.error='true';}
+})();
+</script></main></body></html>

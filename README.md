@@ -33,7 +33,7 @@ npx --no-install jupyter-book start --execute
 
 CI chạy validation/tests/build trên PR, không deploy PR. Chỉ push `main` qua các gate mới được deploy Pages; workflow giữ `BASE_URL` theo tên repository. URL dự kiến: https://newb-s2deec0de.github.io/arXiv-report/ — chỉ xác nhận deployment sau khi Actions thành công.
 
-Nguồn crawler, setup và cách chạy: [README đúng revision](https://github.com/NewB-S2deeC0de/arXiv/blob/768f065a270df66f0272be53da6ec561fa55cab3/README.md). Không chạy crawler để build book. [Báo cáo triển khai](M1_IMPLEMENTATION_REPORT.md) ghi kết quả kiểm thử và giới hạn nghiệm thu.
+Nguồn crawler, setup và cách chạy: [README đúng revision](https://github.com/NewB-S2deeC0de/arXiv/blob/768f065a270df66f0272be53da6ec561fa55cab3/README.md). Không chạy crawler để build book.
 
 Kiểm tra bổ sung (negative build dùng bản sao tạm, không sửa input gốc):
 
@@ -45,4 +45,17 @@ python scripts/browser_smoke.py
 
 Browser smoke cần Chromium/Chrome và ChromeDriver tương thích trong PATH, hoặc `CHROME_PATH`/`CHROMEDRIVER_PATH`. CI cài cặp stable bằng setup-chrome, phiên bản browser không tham gia tính toán số liệu. Book-theme giữ nguyên họ theme và khóa commit `4c368fe4d6f73889e273b4e85a12dd7136fb50e4` trong `myst.yml`.
 
-M2: [hướng dẫn tái tạo](m2/m2-reproducibility.md), [giới hạn](m2/m2-limitations.md) và [báo cáo triển khai](M2_IMPLEMENTATION_REPORT.md). Validator M2 kiểm histogram có trọng số trực tiếp, không expand thành samples. M1 pages/data/validator/rendering và dependency pins giữ nguyên.
+M2: [hướng dẫn tái tạo](m2/m2-reproducibility.md), [giới hạn](m2/m2-limitations.md). Validator M2 kiểm histogram có trọng số trực tiếp, không expand thành samples. M1 pages/data/validator/rendering và dependency pins giữ nguyên.
+
+Version coverage: [trang tra cứu M2](m2/m2-version-coverage.md) dùng CSV tối giản đã pin SHA độc lập; 50 dòng/trang, có tải đầy đủ file. Release state ghi riêng trong `data/m2-version-coverage/release.json`; không sửa receipt nghiệm thu private.
+
+```bash
+python scripts/validate_supplemental_inputs.py
+python scripts/validate_final_review.py
+python scripts/validate_version_coverage.py
+python scripts/check_negative_final_build.py
+python scripts/check_negative_coverage_build.py
+python scripts/check_negative_coverage_browser.py
+```
+
+`build_report.py` đóng gói CSV nguyên bytes vào `assets/coverage_by_publication.csv` và kiểm tra download SHA; preview đúng project base path bằng `serve_report.py`. Không publish CSV trước khi operator cho phép riêng.

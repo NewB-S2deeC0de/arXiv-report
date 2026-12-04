@@ -24,6 +24,7 @@ project:
         - file: m2/m2-methodology.md
         - file: m2/m2-standardization.md
         - file: m2/m2-results.md
+        - file: m2/m2-version-coverage.md
         - file: m2/m2-performance.md
         - file: m2/m2-limitations.md
         - file: m2/m2-reproducibility.md

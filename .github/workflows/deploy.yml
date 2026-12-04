@@ -33,17 +33,23 @@ jobs:
       - run: python scripts/validate_m2_inputs.py
       - run: python scripts/validate_supplemental_inputs.py
       - run: python scripts/validate_final_review.py
+      - run: python scripts/validate_version_coverage.py
       - run: python -m pytest -q
       - run: python scripts/build_report.py
       - run: python scripts/check_negative_build.py
       - run: python scripts/check_negative_m2_build.py
       - run: python scripts/check_negative_final_build.py
+      - run: python scripts/check_negative_coverage_build.py
       - uses: browser-actions/setup-chrome@v2
         id: chrome
         with:
           chrome-version: stable
           install-chromedriver: true
       - run: python scripts/browser_smoke.py
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          CHROMEDRIVER_PATH: ${{ steps.chrome.outputs.chromedriver-path }}
+      - run: python scripts/check_negative_coverage_browser.py
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           CHROMEDRIVER_PATH: ${{ steps.chrome.outputs.chromedriver-path }}
